@@ -15,15 +15,17 @@ Affiliated Hospital of Qingdao University</sub>
 [![Hugging Face checkpoints](docs/static/badges/checkpoints.svg)][hf-models]
 [![Hugging Face datasets](docs/static/badges/datasets.svg)][hf-datasets]
 
+The **[OmniRAS ViT-L (300M) checkpoint][hf-vit-l]**, distilled from OmniRAS-2B, is now available on Hugging Face.
+
 [![OmniRAS model card: pretraining corpus, encoder family, and downstream benchmarks](docs/static/images/omniras_overview.png)](docs/static/figures/2026-12-18/figure1_modelcard_new.pdf)
 
 ---
 
 ## What this is
 
-OmniRAS is a family of **1B- and 2B-parameter V-JEPA-2.1 encoders** continued-pretrained for
-robot-assisted surgery, released together with the benchmarks and protocols needed to evaluate
-them fairly.
+OmniRAS is a family of **300M, 1B and 2B V-JEPA-2.1 encoders** for robot-assisted surgery.
+We continued pretraining the 1B and 2B models on surgical video and distilled the 2B model into
+a 300M-parameter ViT-L. The release includes benchmarks and evaluation protocols.
 
 Three contributions:
 
@@ -128,12 +130,13 @@ checkpoint placement, dataset extraction, and running predictions.
 |---|---|
 | arXiv preprint | ✅ [arXiv:2608.31048](https://arxiv.org/abs/2608.31048) |
 | Journal version | ⏳ Submitted to Medical Image Analysis (MedIA) |
-| OmniRAS checkpoints (1B, 2B) | [Request access on Hugging Face][hf-models] |
+| OmniRAS checkpoints ([300M ViT-L][hf-vit-l], 1B, 2B) | [Request access on Hugging Face][hf-models] |
 | OmniRAS-PR | [Request access on Hugging Face][hf-datasets] |
 | YT-Chole Triplets | [Request access on Hugging Face][hf-datasets] |
 | Inference code, configs, and class mappings | [Available with model access][hf-inference] |
 
 [hf-models]: https://huggingface.co/BorgioliSITL/OmniRAS
+[hf-vit-l]: https://huggingface.co/BorgioliSITL/OmniRAS/tree/main/frozen_backbone_300M
 [hf-datasets]: https://huggingface.co/datasets/BorgioliSITL/OmniRAS
 [hf-inference]: https://huggingface.co/BorgioliSITL/OmniRAS/tree/main/inference
 
