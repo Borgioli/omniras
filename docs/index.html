@@ -8,7 +8,7 @@
 <meta property="og:title" content="OmniRAS">
 <meta property="og:description" content="Standardizing foundation model training and evaluation in robot-assisted surgery.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://borgioli.github.io/omniras/static/images/omniras_overview.png?v=counts-20260918">
+<meta property="og:image" content="https://borgioli.github.io/omniras/static/images/omniras_overview.png?v=20261218">
 <meta property="og:image:alt" content="The OmniRAS model card: pretraining corpus, encoder family, and the six downstream benchmarks.">
 <meta property="og:url" content="https://go.uic.edu/omniras">
 <meta property="og:site_name" content="OmniRAS">
@@ -476,7 +476,7 @@ section { padding: 4.25rem 0; border-bottom: 1px solid var(--rule); }
 .stat .k { margin-top: .5rem; font-size: .765rem; line-height: 1.42; color: var(--ink-3); }
 
 /* ---------- dataset cards ---------- */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.35rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 1.35rem; }
 .card {
   background: var(--surface); border: 1px solid var(--rule-strong);
   border-top: 2px solid var(--gold); border-radius: 3px;
@@ -494,6 +494,10 @@ section { padding: 4.25rem 0; border-bottom: 1px solid var(--rule); }
 }
 .fact dt { color: var(--ink-3); }
 .fact dd { margin: 0; font-family: var(--f-mono); font-size: .8rem; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+@media (max-width: 420px) {
+  .fact { flex-direction: column; gap: .25rem; }
+  .fact dd { text-align: left; }
+}
 .chips { display: flex; flex-wrap: wrap; gap: .3rem; }
 .chip {
   font-family: var(--f-mono); font-size: .695rem; letter-spacing: .02em;
@@ -517,10 +521,12 @@ section { padding: 4.25rem 0; border-bottom: 1px solid var(--rule); }
 }
 .axis-note { font-family: var(--f-mono); font-size: .715rem; color: var(--ink-3); letter-spacing: .04em; margin-left: auto; }
 
-.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.5rem; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 345px), 1fr)); gap: 1.5rem; }
 .panel { background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 3px; padding: 1.25rem 1.3rem 1.35rem; }
 .panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: .3rem; }
 .panel h3 { font-size: 1.02rem; letter-spacing: 0; font-weight: 600; }
+.panel h3 a { color: inherit; text-decoration: none; }
+.panel h3 a:hover { color: var(--blue); text-decoration: underline; }
 .panel .metric { font-family: var(--f-mono); font-size: .685rem; color: var(--ink-3); letter-spacing: .01em; margin-top: .22rem; text-wrap: balance; }
 .delta {
   font-family: var(--f-mono); font-size: .8rem; font-weight: 600;
@@ -528,7 +534,7 @@ section { padding: 4.25rem 0; border-bottom: 1px solid var(--rule); }
   border: 1px solid var(--gold); border-radius: 2px; padding: .12rem .4rem;
 }
 .bars { margin-top: 1.05rem; display: grid; gap: .42rem; }
-.bar-row { display: grid; grid-template-columns: 118px 1fr 92px; align-items: center; gap: .55rem; }
+.bar-row { display: grid; grid-template-columns: 88px 1fr 94px; align-items: center; gap: .55rem; }
 .bar-row .name {
   font-size: .745rem; color: var(--ink-2); text-align: right;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -567,70 +573,36 @@ section { padding: 4.25rem 0; border-bottom: 1px solid var(--rule); }
 .sub-head h3 { font-size: 1.06rem; font-weight: 600; letter-spacing: 0; margin-bottom: .55rem; }
 .sub-head p { font-size: .9rem; line-height: 1.72; color: var(--ink-2); max-width: none; }
 
-.platesnote {
-  margin-top: 1.3rem; font-size: .82rem; line-height: 1.66; color: var(--ink-3); max-width: none;
-}
-
-/* ---------- paper figure plates ---------- */
-.plates { display: grid; gap: 2.6rem; margin-top: 2.8rem; }
-.plate { margin: 0; }
-.plate .platehead {
-  display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap;
-  margin-bottom: .6rem;
-}
-.plate .platehead h3 { font-size: .95rem; font-weight: 600; letter-spacing: 0; }
-.plate .platehead .metric {
-  font-family: var(--f-mono); font-size: .675rem; color: var(--ink-3); letter-spacing: .01em;
-}
-.plate .platehead .full {
-  margin-left: auto; font-family: var(--f-mono); font-size: .655rem;
-  letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3);
-  text-decoration: none; border-bottom: 1px solid var(--rule-strong);
-}
-.plate .platehead .full:hover { color: var(--blue); border-bottom-color: var(--blue); }
-.plate .frame {
-  background: var(--surface); border: 1px solid var(--rule-strong);
-  border-radius: 3px; padding: .55rem; overflow-x: auto; line-height: 0;
-}
-.plate .frame img { display: block; width: 100%; height: auto; }
-/* The two portrait-ish plates are constrained as a whole figure, head and
-   caption included, so the "open full size" link stays over its own frame,
-   and the whole figure is centred in the column rather than left with a
-   third of the measure empty beside it. */
-.plate.tall { max-width: 720px; margin-inline: auto; }
-.plate figcaption { margin-top: .7rem; font-size: .825rem; }
-
 /* ---------- interactive result figures ---------- */
-/* The five result figures are replotted live from the paper's own numbers,
-   which are recoverable exactly: hist_style.py emits vector PDFs where every
-   label, value and standard deviation is real text. What the raster cannot do
-   is let you choose. A figure like SARAS-ESAD is 20 configurations across six
-   metrics; on paper that is a wall, so here the metric is a control, the rows
-   can be filtered to the comparison you actually care about, and every bar
-   answers on hover. The original plate stays one click away underneath. */
-.hfig { margin: 0; }
+.hfig { margin: 0; scroll-margin-top: 5rem; }
+.hfig .platehead { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; margin-bottom: .8rem; }
+.hfig .platehead h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.hfig .full { margin-left: auto; font-size: .75rem; color: var(--blue); }
+.hfigs { margin-top: 2rem; }
 .hfig + .hfig { margin-top: 2.6rem; }
 .hfig .hbar {
   display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: .75rem;
 }
-.hfig .metrics { display: flex; gap: .35rem; flex-wrap: wrap; }
-.hfig .metrics button, .hfig .filters button {
-  font-family: var(--f-mono); font-size: .665rem; letter-spacing: .06em;
-  text-transform: uppercase; color: var(--ink-2);
+.hfig .metrics, .hfig .filters { display: flex; gap: .35rem; flex-wrap: wrap; }
+.hfig .hbar button {
+  font-family: var(--f-mono); font-size: .78rem; letter-spacing: .01em; color: var(--ink-2);
   background: transparent; border: 1px solid var(--rule-strong);
   border-radius: 2px; padding: .32rem .58rem; cursor: pointer;
   transition: border-color .15s ease, color .15s ease, background-color .15s ease;
 }
-.hfig .metrics button:hover, .hfig .filters button:hover { border-color: var(--ink-3); }
+.hfig .hbar button:hover { border-color: var(--ink-3); }
 /* The selected metric is the chart's title as much as a control, so it takes
    the gold that marks the leading bar rather than a generic active state. */
 .hfig .metrics button[aria-pressed="true"] {
   color: var(--gold-ink); border-color: var(--gold); font-weight: 600;
   background: color-mix(in srgb, var(--gold) 10%, transparent);
 }
-.hfig .filters { display: flex; gap: .35rem; flex-wrap: wrap; margin-left: auto; }
-.hfig .filters button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink-3); }
-.hfig .filters button[aria-pressed="false"] { color: var(--ink-3); border-style: dashed; }
+.hfig .filters button[aria-pressed="true"], .hfig .only[aria-pressed="true"] {
+  background: var(--blue); border-color: var(--blue); color: white;
+}
+.hfig .only[aria-pressed="false"] { border-style: dashed; }
+.hfig .metrics { width: 100%; }
+.hfig .only { margin-left: auto; }
 
 .hplot {
   position: relative; background: var(--surface);
@@ -656,12 +628,11 @@ section { padding: 4.25rem 0; border-bottom: 1px solid var(--rule); }
 }
 .hplot .hsd { font-family: var(--f-mono); font-size: 8.8px; fill: var(--ink-3); }
 /* The three roles are the paper's own: gold the best bar in the panel, blue a
-   fine-tuned configuration, grey a frozen probe or external baseline. */
+   fine-tuned configuration, grey a frozen probe. */
 .hplot .hb { transition: opacity .15s ease; }
 .hplot .hb.best rect.bar { fill: var(--gold); }
 .hplot .hb.ft   rect.bar { fill: var(--blue); }
 .hplot .hb.rest rect.bar { fill: var(--rule-strong); }
-.hplot .hb.rest .hname { fill: var(--ink-3); }
 .hplot .hb.best .hname, .hplot .hb.best .hval { fill: var(--ink); font-weight: 600; }
 .hplot .hb .hit { fill: transparent; }
 .hplot .hb.is-cold { opacity: .28; }
@@ -692,8 +663,10 @@ section { padding: 4.25rem 0; border-bottom: 1px solid var(--rule); }
 .hfig figcaption { margin-top: .7rem; font-size: .825rem; }
 
 @media (max-width: 620px) {
-  .hfig .metrics button, .hfig .filters button { font-size: .6rem; padding: .28rem .45rem; }
-  .hfig .filters { margin-left: 0; flex-basis: 100%; }
+  .hfig .hbar button { font-size: .73rem; padding: .28rem .45rem; }
+  .hfig .only { margin-left: 0; }
+  .hplot .hname, .hplot .hval { font-size: 12px; }
+  .hplot .htick { font-size: 11px; }
 }
 
 /* ---------- table ---------- */
@@ -973,11 +946,11 @@ footer p a:hover { color: var(--blue); border-bottom-color: var(--blue); }
 
     <div class="intro-figs" aria-hidden="true">
       <div class="intro-fig" style="--d:1.28s"><b>51%</b><span>robotic</span></div>
-      <div class="intro-fig" style="--d:1.36s"><b>19</b><span>sources</span></div>
+      <div class="intro-fig" style="--d:1.36s"><b>13</b><span>encoders</span></div>
       <div class="intro-fig" style="--d:1.44s"><b>256</b><span>nodes</span></div>
       <div class="intro-fig" style="--d:1.52s"><b>6,144</b><span>batch</span></div>
       <div class="intro-fig" style="--d:1.60s"><b>3,038</b><span>node-hours</span></div>
-      <div class="intro-fig" style="--d:1.68s"><b>254</b><span>runs</span></div>
+      <div class="intro-fig" style="--d:1.68s"><b>468</b><span>runs</span></div>
     </div>
 
     <div class="intro-tasks" aria-hidden="true">
@@ -1050,11 +1023,11 @@ footer p a:hover { color: var(--blue); border-bottom-color: var(--blue); }
 
     <div class="figframe">
       <div class="figstage">
-        <img src="static/images/omniras_overview.png?v=counts-20260918" width="3273" height="1743"
-             alt="OmniRAS overview. Left: the pretraining corpus, about 2,650 hours across 19 sources — 51% robotic, 34% mixed surgical, 15% laparoscopic. Right: the two densely annotated benchmarks released with this work, YT-Chole Triplets and OmniRAS-PR. Bottom: headline results on six surgical benchmarks, with OmniRAS leading each panel.">
+        <img src="static/images/omniras_overview.png?v=20261218" width="3273" height="1743"
+             alt="OmniRAS pretraining data, YT-Chole Triplets and OmniRAS-PR annotations, and six results for OmniRAS 2B with the last four blocks fine-tuned.">
         <div class="hotspots" id="hotspots">
           <button class="hot round" data-k="corpus"   data-label="Pretraining corpus" aria-label="Pretraining corpus" style="left:2.903%;top:25.416%;width:13.321%;height:25.014%"></button>
-          <button class="hot"       data-k="sources"  data-label="19 catalog sources" aria-label="19 catalog sources" style="left:17.812%;top:20.195%;width:22.273%;height:35.571%"></button>
+          <button class="hot"       data-k="sources"  data-label="Surgical video sources" aria-label="Surgical video sources" style="left:17.812%;top:20.195%;width:22.273%;height:35.571%"></button>
           <button class="hot"       data-k="campaign" data-label="Campaign scale" aria-label="Campaign scale"     style="left:1.589%;top:58.864%;width:37.886%;height:4.590%"></button>
           <button class="hot"       data-k="ytchole"  data-label="YT-Chole Triplets" aria-label="YT-Chole Triplets"  style="left:43.202%;top:15.777%;width:55.240%;height:31.957%"></button>
           <button class="hot"       data-k="pr"       data-label="OmniRAS-PR" aria-label="OmniRAS-PR"         style="left:43.202%;top:48.078%;width:55.240%;height:15.261%"></button>
@@ -1081,12 +1054,10 @@ footer p a:hover { color: var(--blue); border-bottom-color: var(--blue); }
     </div>
 
     <figcaption>
-      <b>Overview.</b> Billion-scale V-JEPA-2.1 encoders are continued-pretrained at up to 256 nodes on a
-      19-source, approximately 2,650-hour surgical-video catalog that is 51% da Vinci robotic video by hours,
-      and evaluated on the two densely annotated robotic-cholecystectomy datasets released with this work
-      together with the public SAR-RARP50, GraSP, and SARAS-ESAD benchmarks.
-      The evaluation includes <b>254 downstream runs, including 109 with partial backbone fine-tuning</b>.
-      <a href="static/figures/updated-20260918/omniras_overview.pdf" target="_blank" rel="noopener">Model card (PDF)</a>.
+      <b>OmniRAS.</b> We evaluated 13 encoders across six surgical tasks in 468 runs.
+      The card shows OmniRAS 2B with its last four blocks fine-tuned (FT4).
+      Each difference is measured against Meta 2B with the same fine-tuning.
+      <a href="static/figures/2026-12-18/figure1_modelcard_new.pdf" target="_blank" rel="noopener">Model card (PDF)</a>.
     </figcaption>
   </figure>
 </div>
@@ -1099,17 +1070,13 @@ footer p a:hover { color: var(--blue); border-bottom-color: var(--blue); }
       corpora are difficult to assemble and existing models are evaluated mostly on laparoscopic benchmarks.
       We present <strong>OmniRAS</strong>, a family of 1B- and 2B-parameter V-JEPA-2.1 encoders for
       robot-assisted surgery, and detail their training.</p>
-      <p>First, we release <strong>two densely annotated robotic-cholecystectomy datasets</strong>: OmniRAS-PR
-      and a multi-label YT-Chole tool–verb–target task, the first triplet-style annotation for robotic
-      cholecystectomy, together with splits, probe protocols, and an inter-rater study validating the shared
-      phase ontology. Second, we document <strong>continued pretraining at up to 256 compute nodes</strong>
-      with global batch 6,144 over 19 sources totaling approximately 2,650 hours of surgical video, 51%
-      robotic, and analyze compute and data composition. Third, we evaluate against raw V-JEPA-2.1 and
-      specialized surgical models on <strong>six tasks</strong> spanning triplet, phase, and step recognition,
-      action segmentation, and detection, under frozen-encoder and final-four-block fine-tuning regimes.</p>
-      <p>Across three seeds, this yields 254 downstream runs, including 109 with partial backbone fine-tuning.
-      The best OmniRAS models achieve the strongest adapted results across all task families, while frozen
-      differences are smaller.</p>
+      <p>We introduce <strong>two robotic cholecystectomy benchmarks</strong>. OmniRAS-PR measures
+      recognition of surgical phases. YT-Chole Triplets measures which tool performs an action
+      on which target. Together with three public benchmarks, they let us compare 13 image and video
+      encoders on six tasks, from workflow recognition to action detection.</p>
+      <p>With the last four blocks fine-tuned, OmniRAS 2B scored higher on average than the
+      original Meta 2B model on all six primary metrics. The largest gain was in GraSP phase
+      recognition, at 5.51 mAP points.</p>
     </div>
   </div>
 </section>
@@ -1120,12 +1087,12 @@ footer p a:hover { color: var(--blue); border-bottom-color: var(--blue); }
     <div class="stats">
       <div class="stat"><div class="v">2,650<span class="u">h</span></div><div class="k">Surgical video in the pretraining catalog</div></div>
       <div class="stat"><div class="v">51<span class="u">%</span></div><div class="k">da Vinci robotic video, by hours</div></div>
-      <div class="stat"><div class="v">19</div><div class="k">Distinct sources in the mix</div></div>
+      <div class="stat"><div class="v">13</div><div class="k">Image and video encoders evaluated</div></div>
       <div class="stat"><div class="v">256</div><div class="k">Compute nodes at peak</div></div>
       <div class="stat"><div class="v">6,144</div><div class="k">Global batch size</div></div>
       <div class="stat"><div class="v">3,038</div><div class="k">Node-hours across three production runs</div></div>
-      <div class="stat"><div class="v">254</div><div class="k">Downstream seed-level runs</div></div>
-      <div class="stat"><div class="v">109</div><div class="k">Of those, unfreezing part of the backbone</div></div>
+      <div class="stat"><div class="v">468</div><div class="k">Probing and fine-tuning runs</div></div>
+      <div class="stat"><div class="v">3</div><div class="k">Seeds per comparison</div></div>
     </div>
   </div>
 </section>
@@ -1146,15 +1113,13 @@ footer p a:hover { color: var(--blue); border-bottom-color: var(--blue); }
           <h3>OmniRAS-PR</h3>
           <div class="sub">Phase recognition · robotic cholecystectomy</div>
         </div>
-        <p>51 procedures under a unified 11-class procedural-phase ontology, combining 41 private procedures
-        with ten publicly available SurgeNet procedures. The public portion holds out two complete procedures
-        for evaluation, preventing clip-level leakage.</p>
+        <p>The benchmark covers 51 annotated recordings of robotic cholecystectomy. We split the data by
+        procedure or reel so that each appears in only one of the training, validation and test sets.</p>
         <dl class="facts">
-          <div class="fact"><dt>Procedures</dt><dd>51 (41 private + 10 public)</dd></div>
+          <div class="fact"><dt>Evaluation units</dt><dd>41 private procedures + 9 public reels</dd></div>
           <div class="fact"><dt>Annotated video</dt><dd>~11.1 h</dd></div>
           <div class="fact"><dt>Classes</dt><dd>11 phases</dd></div>
-          <div class="fact"><dt>Private split</dt><dd>156,217 train / 41,108 val</dd></div>
-          <div class="fact"><dt>Public split</dt><dd>2,704 train / 679 val</dd></div>
+          <div class="fact"><dt>Train / val / test</dt><dd>11,308 / 2,831 / 2,845 windows</dd></div>
           <div class="fact"><dt>Primary metric</dt><dd>macro-F₁</dd></div>
         </dl>
       </article>
@@ -1164,16 +1129,14 @@ footer p a:hover { color: var(--blue); border-bottom-color: var(--blue); }
           <h3>YT-Chole Triplets</h3>
           <div class="sub">Action ⟨tool, verb, target⟩ · multi-label</div>
         </div>
-        <p>A re-annotation of ten SurgeNet batches as a multi-label triplet prediction problem with three
-        independent axes. Each axis carries an independent sigmoid head, since several labels can be active
-        in one clip. To our knowledge, the first triplet-style action annotation defined on robotic
-        cholecystectomy video.</p>
+        <p>Each annotated action links a tool to a verb and a target. Bound IVT mAP measures
+        whether a model recognizes those specific combinations when several actions occur together.</p>
         <dl class="facts">
-          <div class="fact"><dt>Procedures</dt><dd>10 batches, ~3 procedures each</dd></div>
-          <div class="fact"><dt>Annotated video</dt><dd>~6.4 h</dd></div>
+          <div class="fact"><dt>Evaluation units</dt><dd>9 public reels from 10 source batches</dd></div>
+          <div class="fact"><dt>Video</dt><dd>6.41 h source · 5.92 h exported</dd></div>
           <div class="fact"><dt>Classes</dt><dd>5 tools · 6 verbs · 12 targets</dd></div>
-          <div class="fact"><dt>Splits</dt><dd>3,537 train / 1,696 val</dd></div>
-          <div class="fact"><dt>Primary metric</dt><dd>IVT mAP</dd></div>
+          <div class="fact"><dt>Train / val / test</dt><dd>2,992 / 1,110 / 1,131 clips</dd></div>
+          <div class="fact"><dt>Primary metric</dt><dd>Bound IVT mAP</dd></div>
         </dl>
         <div class="chips">
           <span class="chip">clipper</span><span class="chip">grasper</span><span class="chip">hook</span>
@@ -1200,233 +1163,185 @@ footer p a:hover { color: var(--blue); border-bottom-color: var(--blue); }
 
 <section id="results">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">04</span><h2>Results across six task families</h2></div>
-    <div class="prose" style="margin-bottom:2rem">
-      <p>Every encoder is evaluated under the same probe protocol: matched task definitions, matched training
-      protocols, and a task head whose design is fixed across backbones, so that a difference in score
-      reflects the representation rather than the readout. Each panel below reports the paper's
-      representative configuration for that benchmark against the strongest published or baseline system on
-      the same task.</p>
+    <div class="sec-head"><span class="eyebrow">04</span><h2>Results across six tasks</h2></div>
+    <div class="prose" style="margin-bottom:1.5rem">
+      <p>We fine-tuned the last four blocks (FT4) of OmniRAS 2B and the original Meta V-JEPA-2.1 2B
+      model on each task. The gains from surgical pretraining ranged from 1.00 to 5.51 percentage
+      points. Select a task to see how all 13 encoders performed.</p>
     </div>
-
     <div class="legend">
-      <span class="lg"><span class="sw ours"></span> OmniRAS (ours)</span>
-      <span class="lg"><span class="sw base"></span> Baselines &amp; published systems</span>
-      <span class="lg"><span class="sw err-key"></span> ± 1 s.d. over three seeds</span>
-      <span class="axis-note">All panels 0–100 · mean ± std labelled on every bar</span>
+      <span class="lg"><span class="sw ours"></span> OmniRAS 2B</span>
+      <span class="lg"><span class="sw base"></span> Meta 2B</span>
+      <span class="lg"><span class="sw err-key"></span> Mean ± std across three seeds</span>
+      <span class="axis-note">0–100 scale · Δ in percentage points</span>
     </div>
-
     <div class="panels">
       <article class="panel">
         <div class="panel-head">
-          <div><h3>SAR-RARP50</h3><div class="metric">Action segmentation · F₁@10 · full FT</div></div>
-          <span class="delta">+16.6</span>
+          <div><h3><a href="#chart-sar">SAR-RARP50</a></h3><div class="metric">Segmental F₁@10</div></div>
+          <span class="delta">Δ +1.94</span>
         </div>
         <div class="bars">
-          <div class="bar-row is-ours"><span class="name">OmniRAS FT full</span><span class="track"><span class="fill" style="width:91.56%"></span><span class="err" style="left:91.31%;width:0.50%"><i></i></span></span><span class="val">91.56 <span class="sd">± 0.25</span></span></div>
-          <div class="bar-row"><span class="name">LemonFM</span><span class="track"><span class="fill" style="width:74.99%"></span><span class="err" style="left:74.31%;width:1.36%"><i></i></span></span><span class="val">74.99 <span class="sd">± 0.68</span></span></div>
-          <div class="bar-row"><span class="name">EndoViT</span><span class="track"><span class="fill" style="width:69.78%"></span><span class="err" style="left:69.42%;width:0.72%"><i></i></span></span><span class="val">69.78 <span class="sd">± 0.36</span></span></div>
-          <div class="bar-row"><span class="name">SurgeNet-XL</span><span class="track"><span class="fill" style="width:68.11%"></span><span class="err" style="left:67.20%;width:1.82%"><i></i></span></span><span class="val">68.11 <span class="sd">± 0.91</span></span></div>
+          <div class="bar-row is-ours"><span class="name">OmniRAS 2B</span><span class="track"><span class="fill" style="width:88.76%"></span><span class="err" style="left:88.32%;width:0.88%"><i></i></span></span><span class="val">88.76 <span class="sd">± 0.44</span></span></div>
+          <div class="bar-row"><span class="name">Meta 2B</span><span class="track"><span class="fill" style="width:86.82%"></span><span class="err" style="left:86.59%;width:0.46%"><i></i></span></span><span class="val">86.82 <span class="sd">± 0.23</span></span></div>
         </div>
       </article>
-
       <article class="panel">
         <div class="panel-head">
-          <div><h3>GraSP Phases</h3><div class="metric">Phase recognition · mAP · full FT</div></div>
-          <span class="delta">+8.6</span>
+          <div><h3><a href="#chart-gphase">GraSP Phases</a></h3><div class="metric">Phase mAP</div></div>
+          <span class="delta">Δ +5.51</span>
         </div>
         <div class="bars">
-          <div class="bar-row is-ours"><span class="name">OmniRAS FT full</span><span class="track"><span class="fill" style="width:85.34%"></span><span class="err" style="left:85.01%;width:0.66%"><i></i></span></span><span class="val">85.34 <span class="sd">± 0.33</span></span></div>
-          <div class="bar-row"><span class="name">TAPIS</span><span class="track"><span class="fill" style="width:76.72%"></span></span><span class="val">76.72</span></div>
-          <div class="bar-row"><span class="name">LemonFM FT4</span><span class="track"><span class="fill" style="width:75.37%"></span><span class="err" style="left:75.06%;width:0.62%"><i></i></span></span><span class="val">75.37 <span class="sd">± 0.31</span></span></div>
-          <div class="bar-row"><span class="name">SurgeNet-XL</span><span class="track"><span class="fill" style="width:67.58%"></span><span class="err" style="left:66.11%;width:2.94%"><i></i></span></span><span class="val">67.58 <span class="sd">± 1.47</span></span></div>
+          <div class="bar-row is-ours"><span class="name">OmniRAS 2B</span><span class="track"><span class="fill" style="width:81.17%"></span><span class="err" style="left:80.38%;width:1.58%"><i></i></span></span><span class="val">81.17 <span class="sd">± 0.79</span></span></div>
+          <div class="bar-row"><span class="name">Meta 2B</span><span class="track"><span class="fill" style="width:75.66%"></span><span class="err" style="left:73.83%;width:3.66%"><i></i></span></span><span class="val">75.66 <span class="sd">± 1.83</span></span></div>
         </div>
       </article>
-
       <article class="panel">
         <div class="panel-head">
-          <div><h3>GraSP Steps</h3><div class="metric">Step recognition · mAP · FT4</div></div>
-          <span class="delta">+5.8</span>
+          <div><h3><a href="#chart-gstep">GraSP Steps</a></h3><div class="metric">Step mAP</div></div>
+          <span class="delta">Δ +3.95</span>
         </div>
         <div class="bars">
-          <div class="bar-row is-ours"><span class="name">OmniRAS FT4</span><span class="track"><span class="fill" style="width:57.85%"></span><span class="err" style="left:56.56%;width:2.58%"><i></i></span></span><span class="val">57.85 <span class="sd">± 1.29</span></span></div>
-          <div class="bar-row"><span class="name">TAPIS</span><span class="track"><span class="fill" style="width:52.01%"></span></span><span class="val">52.01</span></div>
-          <div class="bar-row"><span class="name">LemonFM FT4</span><span class="track"><span class="fill" style="width:48.56%"></span><span class="err" style="left:47.29%;width:2.54%"><i></i></span></span><span class="val">48.56 <span class="sd">± 1.27</span></span></div>
-          <div class="bar-row"><span class="name">SurgeNet-XL</span><span class="track"><span class="fill" style="width:45.35%"></span><span class="err" style="left:44.68%;width:1.34%"><i></i></span></span><span class="val">45.35 <span class="sd">± 0.67</span></span></div>
+          <div class="bar-row is-ours"><span class="name">OmniRAS 2B</span><span class="track"><span class="fill" style="width:56.16%"></span><span class="err" style="left:54.79%;width:2.74%"><i></i></span></span><span class="val">56.16 <span class="sd">± 1.37</span></span></div>
+          <div class="bar-row"><span class="name">Meta 2B</span><span class="track"><span class="fill" style="width:52.21%"></span><span class="err" style="left:51.50%;width:1.42%"><i></i></span></span><span class="val">52.21 <span class="sd">± 0.71</span></span></div>
         </div>
       </article>
-
       <article class="panel">
         <div class="panel-head">
-          <div><h3>SARAS-ESAD</h3><div class="metric">Detection · AP<sub>m</sub> × 100 · FT4 + aug</div></div>
-          <span class="delta">+3.9</span>
+          <div><h3><a href="#chart-esad">SARAS-ESAD</a></h3><div class="metric">Detection · Mean AP (%)</div></div>
+          <span class="delta">Δ +1.00</span>
         </div>
         <div class="bars">
-          <div class="bar-row is-ours"><span class="name">OmniRAS FT4</span><span class="track"><span class="fill" style="width:23.19%"></span><span class="err" style="left:21.20%;width:3.98%"><i></i></span></span><span class="val">23.19 <span class="sd">± 1.99</span></span></div>
-          <div class="bar-row"><span class="name">Challenge best</span><span class="track"><span class="fill" style="width:19.28%"></span></span><span class="val">19.28</span></div>
-          <div class="bar-row"><span class="name">LemonFM FT4</span><span class="track"><span class="fill" style="width:15.85%"></span><span class="err" style="left:15.46%;width:0.78%"><i></i></span></span><span class="val">15.85 <span class="sd">± 0.39</span></span></div>
-          <div class="bar-row"><span class="name">SurgeNet-XL FT4</span><span class="track"><span class="fill" style="width:12.56%"></span><span class="err" style="left:12.24%;width:0.64%"><i></i></span></span><span class="val">12.56 <span class="sd">± 0.32</span></span></div>
+          <div class="bar-row is-ours"><span class="name">OmniRAS 2B</span><span class="track"><span class="fill" style="width:20.35%"></span><span class="err" style="left:19.03%;width:2.64%"><i></i></span></span><span class="val">20.35 <span class="sd">± 1.32</span></span></div>
+          <div class="bar-row"><span class="name">Meta 2B</span><span class="track"><span class="fill" style="width:19.35%"></span><span class="err" style="left:16.01%;width:6.68%"><i></i></span></span><span class="val">19.35 <span class="sd">± 3.34</span></span></div>
         </div>
       </article>
-
       <article class="panel">
         <div class="panel-head">
-          <div><h3>OmniRAS-PR</h3><div class="metric">Phase recognition · frame-F₁ · FT4</div></div>
-          <span class="delta">+11.3</span>
+          <div><h3><a href="#chart-pr">OmniRAS-PR</a></h3><div class="metric">Phase macro-F₁</div></div>
+          <span class="delta">Δ +4.46</span>
         </div>
         <div class="bars">
-          <div class="bar-row is-ours"><span class="name">OmniRAS FT4</span><span class="track"><span class="fill" style="width:47.92%"></span><span class="err" style="left:47.39%;width:1.06%"><i></i></span></span><span class="val">47.92 <span class="sd">± 0.53</span></span></div>
-          <div class="bar-row"><span class="name">SurgeNet-XL</span><span class="track"><span class="fill" style="width:36.59%"></span><span class="err" style="left:33.88%;width:5.42%"><i></i></span></span><span class="val">36.59 <span class="sd">± 2.71</span></span></div>
-          <div class="bar-row"><span class="name">LemonFM</span><span class="track"><span class="fill" style="width:34.94%"></span><span class="err" style="left:33.51%;width:2.86%"><i></i></span></span><span class="val">34.94 <span class="sd">± 1.43</span></span></div>
-          <div class="bar-row"><span class="name">EndoViT</span><span class="track"><span class="fill" style="width:25.63%"></span><span class="err" style="left:21.30%;width:8.66%"><i></i></span></span><span class="val">25.63 <span class="sd">± 4.33</span></span></div>
+          <div class="bar-row is-ours"><span class="name">OmniRAS 2B</span><span class="track"><span class="fill" style="width:59.92%"></span><span class="err" style="left:56.99%;width:5.86%"><i></i></span></span><span class="val">59.92 <span class="sd">± 2.93</span></span></div>
+          <div class="bar-row"><span class="name">Meta 2B</span><span class="track"><span class="fill" style="width:55.46%"></span><span class="err" style="left:53.05%;width:4.82%"><i></i></span></span><span class="val">55.46 <span class="sd">± 2.41</span></span></div>
         </div>
       </article>
-
       <article class="panel">
         <div class="panel-head">
-          <div><h3>YT-Chole Triplets</h3><div class="metric">Triplet ⟨i,v,t⟩ · IVT mAP · FT8</div></div>
-          <span class="delta">+13.9</span>
+          <div><h3><a href="#chart-triplets">YT-Chole Triplets</a></h3><div class="metric">Bound IVT mAP</div></div>
+          <span class="delta">Δ +1.21</span>
         </div>
         <div class="bars">
-          <div class="bar-row is-ours"><span class="name">OmniRAS FT8</span><span class="track"><span class="fill" style="width:39.92%"></span><span class="err" style="left:39.01%;width:1.82%"><i></i></span></span><span class="val">39.92 <span class="sd">± 0.91</span></span></div>
-          <div class="bar-row"><span class="name">SurgeNet-XL</span><span class="track"><span class="fill" style="width:26.03%"></span><span class="err" style="left:25.87%;width:0.32%"><i></i></span></span><span class="val">26.03 <span class="sd">± 0.16</span></span></div>
-          <div class="bar-row"><span class="name">LemonFM FT4</span><span class="track"><span class="fill" style="width:21.35%"></span><span class="err" style="left:21.29%;width:0.12%"><i></i></span></span><span class="val">21.35 <span class="sd">± 0.06</span></span></div>
-          <div class="bar-row"><span class="name">EndoViT</span><span class="track"><span class="fill" style="width:9.14%"></span><span class="err" style="left:9.00%;width:0.28%"><i></i></span></span><span class="val">9.14 <span class="sd">± 0.14</span></span></div>
+          <div class="bar-row is-ours"><span class="name">OmniRAS 2B</span><span class="track"><span class="fill" style="width:28.70%"></span><span class="err" style="left:27.81%;width:1.78%"><i></i></span></span><span class="val">28.70 <span class="sd">± 0.89</span></span></div>
+          <div class="bar-row"><span class="name">Meta 2B</span><span class="track"><span class="fill" style="width:27.49%"></span><span class="err" style="left:27.12%;width:0.74%"><i></i></span></span><span class="val">27.49 <span class="sd">± 0.37</span></span></div>
         </div>
       </article>
     </div>
 
-    <p class="platesnote">Bars without a whisker are single published numbers with no seed
-    spread reported by their authors: the SAR-RARP50 reference (84.10, not shown above), TAPIS, and the
-    best SARAS-ESAD challenge submission.</p>
-
-
     <div class="sub-head">
-      <h3>The complete figures from the paper</h3>
-      <p>The panels above compress each benchmark to one representative metric. Below is every result
-      figure in full — each encoder configuration, each metric, and the three-seed standard deviation —
-      replotted from the paper's own values so a metric can be selected and the field narrowed to the
-      comparison at hand. Gold marks the best bar in a panel, solid blue a fine-tuned configuration, grey a
-      frozen probe or external baseline. Each figure links to the original PDF from
-      <a href="https://arxiv.org/abs/2608.31048v2" target="_blank" rel="noopener">arXiv v2 (September 9, 2026)</a>.</p>
-      <p style="margin-top:.7rem">One difference from the printed plates: every axis here starts at zero, so
-      bar length stays proportional to the value. Several paper panels crop the axis to spread a tight field
-      out, which reads well on the page but makes a bar twice as long as another that is a few points behind
-      it. Every mean and standard deviation is the paper's own.</p>
+      <h3>Compare all 13 encoders</h3>
+      <p>Choose a metric and a training setting. Frozen probes train only the task head.
+      FT4 and FT8 also train the last four or eight encoder blocks. Linear probes use a single
+      layer on pooled features. Gold marks the highest mean in each ranking.</p>
     </div>
 
     <div class="hfigs">
-      <figure class="hfig" data-fig="sar">
+      <figure class="hfig" id="chart-sar" data-fig="sar">
         <div class="platehead">
-          <h3>SAR-RARP50</h3><span class="metric">Fig. 6 · two metrics · 15 configurations</span>
-          <a class="full" href="static/figures/arxiv-v2/hist_sar.pdf" target="_blank" rel="noopener">Paper figure (PDF)</a>
+          <h3>SAR-RARP50</h3>
+          <a class="full" href="static/figures/2026-12-18/01_sar_rarp50_frozen_ft4.pdf" target="_blank" rel="noopener">Frozen and FT4 (PDF)</a>
         </div>
         <div class="hbar">
           <div class="metrics" role="group" aria-label="SAR-RARP50 metric"></div>
-          <div class="filters" role="group" aria-label="SAR-RARP50 row filter">
-            <button type="button" data-only="omniras" aria-pressed="false">OmniRAS only</button>
-            <button type="button" data-only="ft" aria-pressed="false">Fine-tuned only</button>
-          </div>
+          <div class="filters" role="group" aria-label="SAR-RARP50 training setting"></div>
+          <button class="only" type="button" aria-pressed="false">OmniRAS only</button>
         </div>
         <div class="hplot">
-          <div class="hscroll">
-            <svg role="img" aria-label="SAR-RARP50 segmental F1@10 and frame-macro F1 across 15 configurations, with standard deviations where reported. The published reference has no frame-macro F1 result."></svg>
-          </div>
+          <div class="hscroll"><svg role="img" aria-label="SAR-RARP50 scores"></svg></div>
           <div class="htip" hidden></div>
         </div>
-        <figcaption><b>SAR-RARP50 action recognition, official test split.</b> Every billion-scale video encoder already clears the published 84.10 reference under frozen probing; full fine-tuning of the 36.86 M-sample OmniRAS 2B checkpoint gives the strongest result in both panels. Error bars are the three-seed standard deviation; the published reference reports none.</figcaption>
+        <figcaption>SurgRec-JEPA has the highest FT4 mean for segmental F₁@10. OmniRAS 2B leads on frame-level macro-F₁.</figcaption>
       </figure>
-      <figure class="hfig" data-fig="grasp">
+      <figure class="hfig" id="chart-gphase" data-fig="gphase">
         <div class="platehead">
-          <h3>GraSP</h3><span class="metric">Fig. 10 · four metrics · 14 configurations</span>
-          <a class="full" href="static/figures/arxiv-v2/hist_grasp.pdf" target="_blank" rel="noopener">Paper figure (PDF)</a>
+          <h3>GraSP Phases</h3>
+          <a class="full" href="static/figures/2026-12-18/04_grasp_phase_frozen_ft4.pdf" target="_blank" rel="noopener">Frozen and FT4 (PDF)</a>
         </div>
         <div class="hbar">
-          <div class="metrics" role="group" aria-label="GraSP metric"></div>
-          <div class="filters" role="group" aria-label="GraSP row filter">
-            <button type="button" data-only="omniras" aria-pressed="false">OmniRAS only</button>
-            <button type="button" data-only="ft" aria-pressed="false">Fine-tuned only</button>
-          </div>
+          <div class="metrics" role="group" aria-label="GraSP Phases metric"></div>
+          <div class="filters" role="group" aria-label="GraSP Phases training setting"></div>
+          <button class="only" type="button" aria-pressed="false">OmniRAS only</button>
         </div>
         <div class="hplot">
-          <div class="hscroll">
-            <svg role="img" aria-label="Four horizontal bar panels for GraSP: phase mAP, phase F1, step mAP and step F1, with three-seed error bars."></svg>
-          </div>
+          <div class="hscroll"><svg role="img" aria-label="GraSP Phases scores"></svg></div>
           <div class="htip" hidden></div>
         </div>
-        <figcaption><b>GraSP phase and step recognition.</b> The two optima fall under different adaptation regimes: full fine-tuning leads phase recognition, while last-four-block fine-tuning leads step recognition and full fine-tuning drops to 38.91 step mAP. TAPIS is a single published number and carries no error bar.</figcaption>
+        <figcaption>OmniRAS 2B reaches 79.55 mAP with a frozen encoder, 81.17 with FT4 and 82.42 with FT8.</figcaption>
       </figure>
-      <figure class="hfig" data-fig="pr">
+      <figure class="hfig" id="chart-gstep" data-fig="gstep">
         <div class="platehead">
-          <h3>OmniRAS-PR</h3><span class="metric">Fig. 8 · six metrics · 13 configurations</span>
-          <a class="full" href="static/figures/arxiv-v2/hist_pr.pdf" target="_blank" rel="noopener">Paper figure (PDF)</a>
+          <h3>GraSP Steps</h3>
+          <a class="full" href="static/figures/2026-12-18/05_grasp_step_frozen_ft4.pdf" target="_blank" rel="noopener">Frozen and FT4 (PDF)</a>
         </div>
         <div class="hbar">
-          <div class="metrics" role="group" aria-label="OmniRAS-PR metric"></div>
-          <div class="filters" role="group" aria-label="OmniRAS-PR row filter">
-            <button type="button" data-only="omniras" aria-pressed="false">OmniRAS only</button>
-            <button type="button" data-only="ft" aria-pressed="false">Fine-tuned only</button>
-          </div>
+          <div class="metrics" role="group" aria-label="GraSP Steps metric"></div>
+          <div class="filters" role="group" aria-label="GraSP Steps training setting"></div>
+          <button class="only" type="button" aria-pressed="false">OmniRAS only</button>
         </div>
         <div class="hplot">
-          <div class="hscroll">
-            <svg role="img" aria-label="Six horizontal bar panels for OmniRAS-PR: phase F1, phase mAP, segmental F1@10, F1@25, F1@50 and edit score, with three-seed error bars."></svg>
-          </div>
+          <div class="hscroll"><svg role="img" aria-label="GraSP Steps scores"></svg></div>
           <div class="htip" hidden></div>
         </div>
-        <figcaption><b>OmniRAS-PR phase recognition and temporal segmentation.</b> Frame-F₁ and phase mAP measure per-frame discrimination; F₁@10/25/50 and the edit score additionally penalise fragmented predictions. OmniRAS 2B FT4 leads frame-F₁ and the segmental metrics; the frozen SITL-only configuration has the highest phase mAP. Error bars are the three-seed standard deviation.</figcaption>
+        <figcaption>OmniRAS ViT-L and OmniRAS 2B are separated by 0.26 mAP points with FT4.</figcaption>
       </figure>
-      <figure class="hfig" data-fig="triplets">
+      <figure class="hfig" id="chart-esad" data-fig="esad">
         <div class="platehead">
-          <h3>YT-Chole Triplets</h3><span class="metric">Fig. 7 · five metrics · 13 configurations</span>
-          <a class="full" href="static/figures/arxiv-v2/hist_triplets.pdf" target="_blank" rel="noopener">Paper figure (PDF)</a>
-        </div>
-        <div class="hbar">
-          <div class="metrics" role="group" aria-label="YT-Chole Triplets metric"></div>
-          <div class="filters" role="group" aria-label="YT-Chole Triplets row filter">
-            <button type="button" data-only="omniras" aria-pressed="false">OmniRAS only</button>
-            <button type="button" data-only="ft" aria-pressed="false">Fine-tuned only</button>
-          </div>
-        </div>
-        <div class="hplot">
-          <div class="hscroll">
-            <svg role="img" aria-label="Five horizontal bar panels for YT-Chole triplet recognition: joint IVT mAP, tool, verb, target, and the mean of the three axes, with three-seed error bars."></svg>
-          </div>
-          <div class="htip" hidden></div>
-        </div>
-        <figcaption><b>YT-Chole action-triplet recognition.</b> Joint ⟨tool, verb, target⟩ mAP alongside the three component axes. Depth of adaptation matters more here than anywhere else in the suite: extending fine-tuning from the last four to the last eight blocks lifts joint IVT mAP from 37.68 to 39.92. Target recognition carries the remaining headroom.</figcaption>
-      </figure>
-      <figure class="hfig" data-fig="esad">
-        <div class="platehead">
-          <h3>SARAS-ESAD</h3><span class="metric">Fig. 9 · six metrics · 20 configurations</span>
-          <a class="full" href="static/figures/arxiv-v2/hist_esad.pdf" target="_blank" rel="noopener">Paper figure (PDF)</a>
+          <h3>SARAS-ESAD</h3>
+          <a class="full" href="static/figures/2026-12-18/06_saras_esad_frozen_ft4.pdf" target="_blank" rel="noopener">Frozen and FT4 (PDF)</a>
         </div>
         <div class="hbar">
           <div class="metrics" role="group" aria-label="SARAS-ESAD metric"></div>
-          <div class="filters" role="group" aria-label="SARAS-ESAD row filter">
-            <button type="button" data-only="omniras" aria-pressed="false">OmniRAS only</button>
-            <button type="button" data-only="ft" aria-pressed="false">Fine-tuned only</button>
-          </div>
+          <div class="filters" role="group" aria-label="SARAS-ESAD training setting"></div>
+          <button class="only" type="button" aria-pressed="false">OmniRAS only</button>
         </div>
         <div class="hplot">
-          <div class="hscroll">
-            <svg role="img" aria-label="Six horizontal bar panels for SARAS-ESAD: AP mean, AP10, AP50, presence mAP, mean IoU and box mAP@50, each with three-seed error bars."></svg>
-          </div>
+          <div class="hscroll"><svg role="img" aria-label="SARAS-ESAD scores"></svg></div>
           <div class="htip" hidden></div>
         </div>
-        <figcaption><b>SARAS-ESAD action detection, common-population rescoring.</b> Last-four-block adaptation with augmentation leads AP<sub>mean</sub>, AP10 and AP50, above the best challenge submission on each. Augmentation is applied to our models only. The challenge submission is a single published number with no seed spread.</figcaption>
+        <figcaption>Mean AP measures detection on one test procedure. The presence and box metrics show how well the model recognizes and locates actions. All scores here use a 0–1 scale.</figcaption>
       </figure>
-    </div>
-
-    <div class="prose" style="margin-top:2.4rem">
-      <p><strong>Adaptation matters more than substitution.</strong> OmniRAS benefits are most consistent
-      once part of the backbone is allowed to adapt. Frozen comparisons are mixed, but partial fine-tuning
-      improves over the corresponding raw initialization on both YT-Chole triplet scales, reverses the frozen
-      ordering on GraSP, and produces the strongest OmniRAS-PR phase and SARAS-ESAD models. The two GraSP
-      optima also occur under <em>different</em> adaptation regimes: full fine-tuning is best for phase
-      recognition (85.34 ± 0.33 mAP), whereas last-four-block fine-tuning is best for step recognition
-      (57.85 ± 1.29 mAP). The strongest transfer does not come from applying one downstream recipe
-      everywhere.</p>
+      <figure class="hfig" id="chart-pr" data-fig="pr">
+        <div class="platehead">
+          <h3>OmniRAS-PR</h3>
+          <a class="full" href="static/figures/2026-12-18/03_omniras_pr_frozen_ft4.pdf" target="_blank" rel="noopener">Frozen and FT4 (PDF)</a>
+        </div>
+        <div class="hbar">
+          <div class="metrics" role="group" aria-label="OmniRAS-PR metric"></div>
+          <div class="filters" role="group" aria-label="OmniRAS-PR training setting"></div>
+          <button class="only" type="button" aria-pressed="false">OmniRAS only</button>
+        </div>
+        <div class="hplot">
+          <div class="hscroll"><svg role="img" aria-label="OmniRAS-PR scores"></svg></div>
+          <div class="htip" hidden></div>
+        </div>
+        <figcaption>With a frozen 2B encoder, the task-specific head gives OmniRAS an 8.52-point lead over Meta. With a linear probe, Meta leads by 0.68 points.</figcaption>
+      </figure>
+      <figure class="hfig" id="chart-triplets" data-fig="triplets">
+        <div class="platehead">
+          <h3>YT-Chole Triplets</h3>
+          <a class="full" href="static/figures/2026-12-18/02_yt_chole_triplets_frozen_ft4.pdf" target="_blank" rel="noopener">Frozen and FT4 (PDF)</a>
+        </div>
+        <div class="hbar">
+          <div class="metrics" role="group" aria-label="YT-Chole Triplets metric"></div>
+          <div class="filters" role="group" aria-label="YT-Chole Triplets training setting"></div>
+          <button class="only" type="button" aria-pressed="false">OmniRAS only</button>
+        </div>
+        <div class="hplot">
+          <div class="hscroll"><svg role="img" aria-label="YT-Chole Triplets scores"></svg></div>
+          <div class="htip" hidden></div>
+        </div>
+        <figcaption>Bound IVT scores each annotated tool–verb–target combination. Co-occurrence counts the three components appearing in the same clip, even in separate actions.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -1435,44 +1350,32 @@ footer p a:hover { color: var(--blue); border-bottom-color: var(--blue); }
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">05</span><h2>Continued pretraining at production scale</h2></div>
     <div class="prose" style="margin-bottom:2rem">
-      <p>Continued pretraining resumes the released V-JEPA-2.1 objective on the surgical catalog at 384²
-      resolution and 16 frames. Production runs use 256 compute nodes with a global batch of 6,144 and a
-      fixed 50 iterations per epoch, so epoch counts are directly comparable across arms of the same run.</p>
+      <p>We evaluated six checkpoints from the run with 36.86 million samples using frozen encoders
+      and separate validation splits. GraSP phase mAP rose by 4.17 points from the first
+      checkpoint to the last. YT-Chole bound IVT mAP rose by 0.17 points.</p>
     </div>
-
     <div class="tablewrap">
       <table>
-        <caption>Three production runs. Probes are read-only diagnostics: their labels and metrics never
-        enter the pretraining update rule.</caption>
+        <caption>Validation probes for OmniRAS 2B · mean ± std across three seeds</caption>
         <thead>
-          <tr>
-            <th>Production run</th>
-            <th class="num">Epochs</th>
-            <th class="num">Node-hours</th>
-            <th class="num">YT-Chole IVT mAP</th>
-            <th class="num">GraSP phase macro-F₁</th>
-          </tr>
+          <tr><th>Checkpoint</th><th class="num">Step</th><th class="num">GraSP phase mAP</th><th class="num">YT-Chole bound IVT mAP</th></tr>
         </thead>
         <tbody>
-          <tr><td>9.22 M samples</td><td class="num">30</td><td class="num">438</td><td class="num">33.3</td><td class="num">73.5</td></tr>
-          <tr><td>18.43 M samples</td><td class="num">60</td><td class="num">872</td><td class="num">32.4</td><td class="num">75.0</td></tr>
-          <tr class="hi"><td>36.86 M samples</td><td class="num">200</td><td class="num">1,728</td><td class="num">35.7</td><td class="num">84.0</td></tr>
+          <tr><td>e24</td><td class="num">750</td><td class="num">70.71 ± 0.53</td><td class="num">31.65 ± 0.26</td></tr>
+          <tr><td>e49</td><td class="num">1,500</td><td class="num">71.24 ± 1.08</td><td class="num">30.91 ± 0.73</td></tr>
+          <tr><td>e99</td><td class="num">3,000</td><td class="num">74.01 ± 0.13</td><td class="num">32.52 ± 0.49</td></tr>
+          <tr><td>e134</td><td class="num">4,050</td><td class="num">74.73 ± 0.31</td><td class="num">32.53 ± 0.06</td></tr>
+          <tr><td>e169</td><td class="num">5,100</td><td class="num">74.17 ± 0.91</td><td class="num">32.08 ± 0.33</td></tr>
+          <tr class="hi"><td>e199</td><td class="num">6,000</td><td class="num">74.88 ± 0.88</td><td class="num">31.82 ± 0.34</td></tr>
         </tbody>
       </table>
-    </div>
-
-    <div class="prose" style="margin-top:1.6rem">
-      <p>The longest production run yields the strongest transfer, but its catalog also changed, so the gain
-      cannot be attributed to compute alone. The one matched-budget comparison — 9.22 M to 18.43 M samples
-      under the same catalog and recipe — was approximately probe-neutral. We report the campaign as
-      practical guidance rather than a scaling law.</p>
     </div>
 
     <figure class="prog" id="prog">
       <div class="platehead" style="display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:.6rem">
         <h3 style="font-size:.95rem;font-weight:600;letter-spacing:0">Three production runs, 3,038 node-hours</h3>
-        <span class="metric" style="font-family:var(--f-mono);font-size:.675rem;color:var(--ink-3)">Fig. 5 · prediction-term training loss, per-epoch mean</span>
-        <a class="full" style="margin-left:auto;font-family:var(--f-mono);font-size:.655rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);text-decoration:none;border-bottom:1px solid var(--rule-strong)" href="static/figures/arxiv-v2/hist_pretrain.pdf" target="_blank" rel="noopener">Paper figure (PDF)</a>
+        <span class="metric" style="font-family:var(--f-mono);font-size:.675rem;color:var(--ink-3)">Training loss and original development probes</span>
+        <a class="full" style="margin-left:auto;font-family:var(--f-mono);font-size:.655rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);text-decoration:none;border-bottom:1px solid var(--rule-strong)" href="static/figures/2026-12-18/table22_pretrain_progression.pdf" target="_blank" rel="noopener">Paper figure (PDF)</a>
       </div>
 
       <div class="prog-bar">
@@ -1493,22 +1396,19 @@ footer p a:hover { color: var(--blue); border-bottom-color: var(--blue); }
         <div class="prog-tip" id="progTip" hidden></div>
       </div>
 
-      <figcaption style="margin-top:.7rem;font-size:.825rem"><b>3,038 node-hours of surgical continued pretraining.</b>
-      Each trace is the prediction-term training loss of one production run against cumulative node-hours at 256
-      nodes. Rings mark the checkpoints probed read-only on YT-Chole IVT mAP and GraSP phase validation macro-F₁;
-      those labels never enter the pretraining update rule. Across successively larger budgets optimization keeps
-      improving, but the probes do not follow it uniformly: the two smaller runs saturate and wander, while the
-      36.86 M-sample run reaches both the lowest loss and its best probes, 35.7 IVT and 84.0 GraSP, at its final
-      checkpoint. Traces are the paper's own per-epoch values.</figcaption>
+      <figcaption style="margin-top:.7rem;font-size:.825rem"><b>Training loss during development.</b>
+      The rings show the original single-seed probes that guided training decisions. Those probes used
+      some of the cases later included in the GraSP and YT-Chole test sets. The table above uses
+      separate validation cases.</figcaption>
 
       <details class="prog-table">
-        <summary>Probed checkpoints as a table</summary>
+        <summary>Original development probes by run</summary>
         <div class="tablewrap">
           <table>
             <thead>
               <tr>
                 <th>Run</th><th class="num">Epoch</th><th class="num">Node-hours</th>
-                <th class="num">Training loss</th><th class="num">YT-Chole IVT mAP</th><th class="num">GraSP phase macro-F₁</th>
+                <th class="num">Training loss</th><th class="num">YT-Chole co-occurrence IVT mAP</th><th class="num">GraSP phase macro-F₁</th>
               </tr>
             </thead>
             <tbody id="progRows"></tbody>
@@ -1572,13 +1472,10 @@ footer p a:hover { color: var(--blue); border-bottom-color: var(--blue); }
       checkpoint it was initialized from.</p>
     </div>
     <div class="callout">
-      <div class="big">60 / 60 paired comparisons favour the surgical checkpoint</div>
-      <p>Across five corpora — OmniRAS-PR, GraSP under both the phase and step sampling protocols,
-      SAR-RARP50, and SARAS-ESAD — the surgically pretrained checkpoint achieves higher matched cosine
-      similarity, higher cosine lift, and lower L₁ prediction error in every evaluation setting. At the
-      independent source-unit level the direction favours it in all 60 of 60 paired comparisons. The frozen
-      probes therefore do not indicate that surgical CPT left the representation unchanged; the label-free
-      result identifies the <em>readout</em> as the cause of the frozen-probe ties.</p>
+      <div class="big">Better masked prediction across all five evaluations</div>
+      <p>OmniRAS 2B predicted masked video features more accurately than its Meta initialization
+      on private robotic video, SAR-RARP50, SARAS-ESAD and both GraSP evaluations.
+      The two GraSP evaluations use the same five cases.</p>
     </div>
   </div>
 </section>
@@ -1615,7 +1512,7 @@ footer p a:hover { color: var(--blue); border-bottom-color: var(--blue); }
         <span class="status live">Access by request</span>
       </div>
       <div class="rel-row">
-        <div class="what"><a class="inline-pdf" href="https://huggingface.co/datasets/BorgioliSITL/OmniRAS" target="_blank" rel="noopener">OmniRAS-PR</a> <small>51 procedures, 11-class phase ontology, splits and probe protocol</small></div>
+        <div class="what"><a class="inline-pdf" href="https://huggingface.co/datasets/BorgioliSITL/OmniRAS" target="_blank" rel="noopener">OmniRAS-PR</a> <small>51 recordings, 11-class phase ontology, splits and probe protocol</small></div>
         <span class="status live">Access by request</span>
       </div>
       <div class="rel-row">
@@ -1679,6 +1576,7 @@ footer p a:hover { color: var(--blue); border-bottom-color: var(--blue); }
   </div>
 </footer>
 
+<script src="static/results-20261218.js"></script>
 <script>
 (function () {
   var intro = document.getElementById('intro');
@@ -1754,90 +1652,71 @@ footer p a:hover { color: var(--blue); border-bottom-color: var(--blue); }
 
   var DATA = {
     summary: {
-      t: 'Cross-task synthesis.',
-      g: '6 task families · 254 seed-level runs',
-      b: 'Across the downstream suite OmniRAS reaches the strongest measured result in every surgical task family considered, and exceeds the published SAR-RARP50 reference, the best SARAS-ESAD challenge submission, and TAPIS on both GraSP phase and step recognition. Move the pointer over any region of the card above to read the numbers behind it.',
-      c: ['Benchmark', 'OmniRAS best'],
-      k: [['SAR-RARP50, F1@10', '91.56 ± 0.25'], ['GraSP phases, mAP', '85.34 ± 0.33'], ['GraSP steps, mAP', '57.85 ± 1.29'], ['SARAS-ESAD, AP mean', '0.2319 ± 0.0199'], ['OmniRAS-PR, frame-F1', '47.92 ± 0.53'], ['YT-Chole, IVT mAP', '39.92 ± 0.91']]
+      t: 'OmniRAS 2B with FT4.',
+      g: 'Six tasks · 468 runs',
+      b: 'Each score is the mean ± standard deviation across three seeds on a 0–100 scale. Select a task on the card to compare encoders.',
+      c: ['Benchmark', 'OmniRAS 2B'],
+      k: []
     },
     corpus: {
       t: 'Pretraining corpus.',
-      g: '~2,650 h · 19 sources',
-      b: 'Continued pretraining runs over a 19-source surgical-video catalog of roughly 2,650 hours. The catalog is majority robotic by hours, which is the property that separates it from the general laparoscopic corpora used by prior surgical foundation models. The gold arc is the private da Vinci collection contributed by this work.',
-      c: ['Family', 'Share · hours'],
-      k: [['Robotic', '51% · 1,348 h', 1], ['Mixed surgical', '34% · 902 h'], ['Laparoscopic', '15% · 388 h'], ['of which ours, private', '427 h']]
+      g: 'About 2,650 hours',
+      b: 'Robotic video accounts for just over half of the surgical catalog by duration.',
+      c: ['Video', 'Share · hours'],
+      k: [['Robotic', '51% · 1,348 h', 1], ['Mixed surgical', '34% · 902 h'], ['Laparoscopic', '15% · 388 h']]
     },
     sources: {
-      t: 'Catalog composition.',
-      g: '19 sources · 12 largest named',
-      b: 'Hours are pooled across three families. Robotic video comes from our private collection plus surgvu24, surgtoolloc2022, surgenet_robotic and grasp; the mixed-surgical block is the YouTube-scraped lemon corpus; the laparoscopic block covers cholec80, multibypass140, surgenet_lap, gynsurg, lapgyn6_events and heichole.',
-      c: ['Family', 'Sources'],
-      k: [['Robotic', '5'], ['Mixed surgical', '1'], ['Laparoscopic', '6'], ['Largest single source', 'lemon · 902 h', 1]]
+      t: 'Surgical video sources.',
+      g: 'Robotic, mixed and laparoscopic',
+      b: 'The robotic collection includes private da Vinci footage, SurgVU24, SurgToolLoc2022 and SurgeNet. LEMON is the largest mixed surgical source.',
+      c: ['Source', 'Duration'],
+      k: [['Private da Vinci video', '427 h'], ['LEMON', '902 h']]
     },
     campaign: {
-      t: 'Pretraining campaign.',
-      g: '3 production runs · 3,038 node-hours',
-      b: 'Three production continued-pretraining runs at up to 256 nodes with a global batch of 6,144, plus exploratory screening over budget, catalog composition, sampling and masking objective. The longest configuration transfers best, though budget and catalog are not fully disentangled, so the campaign is reported as practical guidance rather than a scaling law.',
-      c: ['Run', 'Epochs · node-hours'],
-      k: [['9.22 M samples', '30 · 438'], ['18.43 M samples', '60 · 872'], ['36.86 M samples', '200 · 1,728', 1], ['Downstream runs', '254 · 109 partial-FT']]
+      t: 'Training and evaluation.',
+      g: 'Three production runs',
+      b: 'The main comparison covers 13 encoders, six tasks, two training settings and three seeds.',
+      c: ['Training', 'Scale'],
+      k: [['Peak compute nodes', '256'], ['Global batch size', '6,144'], ['Final run', '36.86 M samples'], ['Downstream runs', '468', 1]]
     },
     ytchole: {
       t: 'YT-Chole Triplets.',
-      g: 'Dataset 02 · public video, re-annotated',
-      b: 'Public cholecystectomy video re-annotated for multi-label action triplets ⟨tool, verb, target⟩ over ten procedures. Annotation reliability was measured rather than assumed: at a ±1 s tolerance Krippendorff’s α is 0.917 for the tool axis, with verb and target lower, which is the expected ordering for this ontology.',
+      g: 'Nine public reels',
+      b: 'The annotations connect each tool to its action and target. Each public reel belongs to a single split.',
       c: ['Property', 'Value'],
-      k: [['Procedures', '10'], ['Classes', '5 tools · 6 verbs · 12 targets'], ['Annotated video', '~6.4 h'], ['Clips, train / test', '3,537 / 1,696'], ['α tool @ ±1 s', '0.917', 1]]
+      k: [['Train / validation / test reels', '5 / 2 / 2'], ['Tools / verbs / targets', '5 / 6 / 12'], ['Test clips', '1,131'], ['Primary metric', 'Bound IVT mAP', 1]]
     },
     pr: {
       t: 'OmniRAS-PR.',
-      g: 'Dataset 01 · phase recognition',
-      b: 'Fifty-one robotic-cholecystectomy procedures annotated into eleven surgical phases: 41 from our private collection plus phase annotation of 10 public SurgeNet procedures. Inter-rater agreement rises from κ 0.664 exact to 0.741 at ±2 s and 0.807 at ±4 s, and 82.1% of disagreement sits inside the Calot’s-triangle cluster.',
+      g: '51 recordings · 11 phases',
+      b: 'The evaluation covers 41 private procedures and nine public reels, with separate training, validation and test sets.',
       c: ['Property', 'Value'],
-      k: [['Procedures', '51 · 41 private + 10 public'], ['Phases', '11'], ['Annotated video', '~11.1 h'], ['Private clips, train / test', '156,217 / 41,108'], ['κ exact → ±4 s', '0.664 → 0.807', 1]]
-    },
-    sar: {
-      t: 'SAR-RARP50.',
-      g: 'Frame-wise action recognition · F1@10',
-      b: 'Official test split. Under frozen probing every billion-scale video encoder already clears the published 84.10 reference; full fine-tuning of the 36.86 M-sample OmniRAS 2B checkpoint takes it to the strongest result in the table, a 7.46-point gain in segmental F1@10 over that reference.',
-      c: ['Encoder / config', 'F1@10'],
-      k: [['OmniRAS 2B, full FT', '91.56 ± 0.25', 1], ['OmniRAS 2B, FT last-4', '90.88 ± 0.09'], ['Published reference', '84.10'], ['LemonFM', '74.99 ± 0.68'], ['EndoViT', '69.78 ± 0.36'], ['SurgeNet-XL', '68.11 ± 0.91']]
-    },
-    gphase: {
-      t: 'GraSP, phases.',
-      g: 'Surgical phase · mAP',
-      b: 'Evaluated as an out-of-the-box transfer of the SAR-RARP50 head, with no task-specific tuning on the GraSP test set. Full fine-tuning gives the highest phase mAP in the table, 8.62 points above TAPIS.',
-      c: ['Encoder / config', 'Phase mAP'],
-      k: [['OmniRAS 2B, full FT', '85.34 ± 0.33', 1], ['OmniRAS 2B, FT last-4', '83.41 ± 0.63'], ['TAPIS', '76.72'], ['LemonFM FT last-4', '75.37 ± 0.31'], ['SurgeNet-XL', '67.58 ± 1.47']]
-    },
-    gstep: {
-      t: 'GraSP, steps.',
-      g: 'Surgical step · mAP',
-      b: 'The same benchmark exposes a trade-off: aggressive adaptation specializes the representation toward coarse workflow phases and step mAP collapses to 38.91 under full fine-tuning. Restricting adaptation to the last four blocks preserves the finer temporal distinctions and gives the best step result, 5.84 points over TAPIS.',
-      c: ['Encoder / config', 'Step mAP'],
-      k: [['OmniRAS 2B, FT last-4', '57.85 ± 1.29', 1], ['OmniRAS 2B, full FT', '38.91 ± 1.04'], ['TAPIS', '52.01'], ['LemonFM FT last-4', '48.56 ± 1.27'], ['SurgeNet-XL', '45.35 ± 0.67']]
-    },
-    esad: {
-      t: 'SARAS-ESAD.',
-      g: 'Action detection · AP mean',
-      b: 'Last-four-block adaptation with augmentation. Augmentation is applied to our models only and adds about +0.028 AP mean on top of FT4, indicating headroom the no-augmentation baselines do not yet exploit. The result exceeds the best challenge submission on every detection AP metric.',
-      c: ['Encoder / config', 'AP mean'],
-      k: [['OmniRAS 2B, FT last-4 + aug', '0.2319 ± 0.0199', 1], ['OmniRAS 2B, FT last-4', '0.2035 ± 0.0132'], ['OmniRAS 2B, frozen', '0.1793 ± 0.0083'], ['Best challenge submission', '0.1928'], ['AP10, ours', '0.3262 ± 0.0084'], ['AP50, ours', '0.1127 ± 0.0303']]
-    },
-    prres: {
-      t: 'OmniRAS-PR, result.',
-      g: 'Phase recognition · frame-F1',
-      b: 'Surgical pretraining shows most clearly here. Frozen OmniRAS 2B lifts frame-F1 from 23.76 to 44.89 against the raw Meta initialization; under matched last-four-block adaptation it reaches 47.92, and it also leads every segmental metric.',
-      c: ['Encoder / config', 'Frame-F1'],
-      k: [['OmniRAS 2B, FT last-4', '47.92 ± 0.53', 1], ['Phase mAP, same model', '61.11 ± 0.85'], ['F1@10, same model', '67.15 ± 0.78'], ['SurgeNet-XL, frozen', '36.59 ± 2.71'], ['LemonFM, frozen', '34.94 ± 1.43'], ['EndoViT, frozen', '25.63 ± 4.33']]
-    },
-    ivt: {
-      t: 'YT-Chole, result.',
-      g: 'Action triplet ⟨i,v,t⟩ · IVT mAP',
-      b: 'Depth of adaptation matters more than anywhere else in the suite: FT4 on the 36.86 M checkpoint reaches 37.68 and extending to the last eight blocks reaches the overall best, 39.92. Target recognition carries the remaining headroom.',
-      c: ['Encoder / config', 'IVT mAP'],
-      k: [['OmniRAS 2B, FT last-8', '39.92 ± 0.91', 1], ['OmniRAS 2B, FT last-4', '37.68 ± 0.23'], ['Tool AP, ours', '93.71 ± 0.44'], ['Target AP, ours', '61.25 ± 0.25'], ['SurgeNet-XL', '26.03 ± 0.16'], ['LemonFM FT last-4', '21.35 ± 0.06'], ['EndoViT', '9.14 ± 0.14']]
+      k: [['Evaluation units', '50'], ['Annotated video', '~11.1 h'], ['Test windows', '2,845'], ['Primary metric', 'Phase macro-F₁', 1]]
     }
   };
+
+  // The overview uses percentage points throughout, including detection AP.
+  var tasks = {sar: 'sar', gphase: 'gphase', gstep: 'gstep', esad: 'esad', prres: 'pr', ivt: 'triplets'};
+  Object.keys(tasks).forEach(function (key) {
+    var task = HIST[tasks[key]];
+    var metric = task.panels[0];
+    var scale = task.scale === 'unit' ? 100 : 1;
+    var rows = metric.FT4;
+    var ours = rows.find(function (r) { return MODELS[r[0]] === 'OmniRAS 2B'; });
+    var meta = rows.find(function (r) { return MODELS[r[0]] === 'Meta 2B'; });
+    var others = rows.filter(function (r) { return !/^(OmniRAS|Meta) /.test(MODELS[r[0]]); });
+    function score(r) { return (r[1] * scale).toFixed(2) + ' ± ' + (r[2] * scale).toFixed(2); }
+    DATA.summary.k.push([task.name + ' · ' + metric.t, score(ours)]);
+    DATA[key] = {
+      t: task.name + '.', g: 'FT4 · ' + metric.t,
+      b: 'OmniRAS 2B scored ' + ((ours[1] - meta[1]) * scale).toFixed(2) +
+         ' percentage points above Meta 2B with the same four blocks fine-tuned.',
+      c: ['Encoder', metric.t + ' (%)'],
+      k: [ours, meta].concat(others.slice(0, 3)).map(function (r) {
+        return [MODELS[r[0]], score(r), r === ours];
+      })
+    };
+  });
 
   var current = null, pinned = null, leaveT = null;
 
@@ -2065,7 +1944,7 @@ footer p a:hover { color: var(--blue); border-bottom-color: var(--blue); }
       // A probed epoch also carries its two read-only probe scores.
       var r = run.rings.indexOf(i + 1);
       if (r > -1) {
-        html += '<div class="probe">Probed checkpoint · IVT <b>' + run.ivt[r].toFixed(1) +
+        html += '<div class="probe">Development · IVT <b>' + run.ivt[r].toFixed(1) +
                 '</b> · GraSP <b>' + run.grasp[r].toFixed(1) + '</b></div>';
       }
       var d = Math.abs(nhAt(run, i) - nh);
@@ -2121,41 +2000,9 @@ footer p a:hover { color: var(--blue); border-bottom-color: var(--blue); }
 })();
 
 
-/* =====================================================================
-   Interactive result figures (Figs. 6-10)
-   =====================================================================
-   The five result plates are vector PDFs out of hist_style.py, so every
-   label, value and standard deviation on them is real text and could be
-   read back exactly rather than measured. HIST below is that readout: the
-   same bars the paper prints, in the same order, carrying the same three
-   colour roles (gold = best in panel, blue = fine-tuned, grey = frozen
-   probe or external baseline).
-
-   Rendering them here rather than shipping the raster buys the one thing
-   print cannot give: a choice. SARAS-ESAD alone is 20 configurations over
-   six metrics, which on paper is a wall of bars. Here the metric is a
-   control, the field can be narrowed to OmniRAS or to the fine-tuned arms,
-   and each bar states its exact mean and spread on hover.
-
-   Layout: figures share one plotter, so the axis is computed per panel from
-   its own values -- the ESAD panels are raw AP in [0,1] while the rest are
-   percentages, and forcing both onto 0-100 would flatten the detection
-   figure to nothing.
-
-   Compact blob: labels repeat across a figure's panels, so they are hoisted
-   into one `rows` array per figure and each bar carries its index. A bar is
-   [rowIndex, value, sd|null, role] with role 0=best, 1=ft, 2=rest.
-*/
-var HIST = {"sar":{"name":"SAR-RARP50","fig":"Fig. 6","scale":"pct","rows":["OmniRAS 2B full FT","OmniRAS 2B 37M FT4","OmniRAS 2B FT4","OmniRAS 1B FT4","Meta 2B raw FT4","OmniRAS 2B 9.2M","Meta 1B raw FT4","OmniRAS 2B 37M","OmniRAS 1B e19","Meta 2B raw","Meta 1B raw","SOTA published","LemonFM ConvNeXt-L","EndoViT ~86 M","SurgeNet-XL 300 M"],"panels":[{"t":"Segmental F₁@10","b":[[0,91.56,0.25,0],[1,90.88,0.09,1],[2,89.39,0.5,1],[3,89.35,0.73,1],[4,89.09,0.53,1],[5,88.06,0.31,2],[6,87.55,1.54,1],[7,87.43,0.38,2],[8,86.27,0.39,2],[9,86.01,0.51,2],[10,85.81,0.7,2],[11,84.1,null,2],[12,74.99,null,2],[13,69.78,0.36,2],[14,68.11,0.91,2]]},{"t":"Frame-macro F₁","b":[[0,83.86,0.16,0],[1,83.05,0.17,1],[2,79.49,1.17,1],[4,78.93,1.32,1],[3,77.92,2.16,1],[5,75.53,1.05,2],[6,75.44,1.99,1],[10,72.22,1.55,2],[7,71.34,1.23,2],[8,69.74,5.09,2],[9,69.7,3.42,2],[12,51.77,null,2],[14,44.36,null,2],[13,41.48,null,2]]}]},"grasp":{"name":"GraSP","fig":"Fig. 10","scale":"pct","rows":["OmniRAS 2B full FT","OmniRAS 2B 37M FT4","Meta 2B","OmniRAS 2B 37M","Meta 2B FT4","OmniRAS 1B FT4","OmniRAS 1B","Meta 1B","Meta 1B FT4","TAPIS SOTA e2e","LemonFM ConvNeXt-L FT4","LemonFM ConvNeXt-L","SurgeNet-XL CaFormer-S18","EndoViT frozen"],"panels":[{"t":"Phase mAP","b":[[0,85.34,0.33,0],[1,83.41,0.63,1],[2,82.4,0.34,2],[3,82.39,1.49,2],[4,81.61,0.74,1],[5,81.42,1.06,1],[6,80.29,0.88,2],[7,78.61,1.15,2],[8,78.13,0.94,1],[9,76.72,null,2],[10,75.37,0.31,1],[11,72.28,1.31,2],[12,67.58,null,2],[13,60.23,2.35,2]]},{"t":"Phase F₁","b":[[0,79.22,0.34,0],[3,77.0,0.52,2],[5,75.57,0.77,1],[2,74.79,0.27,2],[4,74.64,0.35,1],[6,73.93,0.66,2],[7,72.43,1.28,2],[8,71.7,0.99,1],[1,71.17,0.43,1],[10,68.39,null,1],[11,66.2,null,2],[9,63.42,null,2],[12,62.76,null,2],[13,57.91,1.54,2]]},{"t":"Step mAP","b":[[1,57.85,1.29,0],[4,57.6,0.94,1],[2,56.77,0.4,2],[6,56.38,0.28,2],[7,55.02,0.86,2],[3,54.46,0.63,2],[5,54.28,0.56,1],[8,53.1,0.43,1],[9,52.01,null,2],[10,48.56,1.27,1],[11,45.67,0.08,2],[12,45.35,0.67,2],[0,38.91,1.04,1],[13,25.76,null,2]]},{"t":"Step F₁","b":[[3,56.22,0.58,0],[1,55.35,0.66,1],[4,54.09,0.53,1],[6,53.39,0.39,2],[2,53.05,0.67,2],[7,52.41,1.06,2],[5,52.35,0.75,1],[8,51.24,0.42,1],[10,47.46,1.25,1],[9,45.78,null,2],[12,44.72,0.25,2],[0,36.95,null,1],[11,31.44,1.25,2]]}]},"pr":{"name":"OmniRAS-PR","fig":"Fig. 8","scale":"pct","rows":["OmniRAS 2B FT4","OmniRAS 2B SITL-only","OmniRAS 2B frozen probe","Meta 2B FT4","OmniRAS 1B e19 FT4","OmniRAS 2B mix","Meta 1B FT4","SurgeNet-XL frozen","LemonFM frozen","LemonFM FT4","EndoViT frozen","Meta 2B","Meta 1B"],"panels":[{"t":"Phase F₁","b":[[0,47.92,0.53,0],[1,46.0,4.76,2],[2,44.89,2.18,2],[3,44.36,2.18,1],[4,43.05,3.63,1],[5,42.79,1.88,2],[6,38.43,1.44,1],[7,36.59,2.71,2],[8,34.94,1.43,2],[9,34.27,0.42,1],[10,25.63,4.33,2],[11,23.76,4.03,2],[12,20.71,1.35,2]]},{"t":"Phase mAP","b":[[1,61.7,2.8,0],[0,61.11,0.85,1],[5,59.53,2.15,2],[2,58.63,0.81,2],[3,55.86,0.44,1],[4,55.17,2.36,1],[6,50.87,1.6,1],[7,46.15,2.46,2],[8,45.67,1.25,2],[9,43.24,0.34,1],[11,34.09,3.75,2],[12,31.36,1.32,2],[10,28.92,4.1,2]]},{"t":"Segmental F₁@10","b":[[0,67.15,0.78,0],[5,63.16,2.76,2],[3,62.42,2.17,1],[2,62.38,0.69,2],[4,60.65,3.83,1],[8,55.43,0.29,2],[7,54.59,1.53,2],[6,54.16,0.93,1],[11,54.04,0.71,2],[9,52.46,0.95,1],[12,51.74,0.84,2],[10,42.58,3.27,2],[1,24.73,4.2,2]]},{"t":"Segmental F₁@25","b":[[0,64.66,1.79,0],[5,61.39,2.69,2],[2,60.27,1.39,2],[3,59.98,1.82,1],[4,58.65,3.41,1],[6,52.7,1.46,1],[8,52.59,0.64,2],[7,52.36,1.77,2],[11,50.93,1.0,2],[9,50.18,1.58,1],[12,48.95,0.53,2],[10,39.42,2.68,2],[1,22.82,4.21,2]]},{"t":"Segmental F₁@50","b":[[0,59.76,2.0,0],[5,56.1,3.7,2],[2,56.06,1.94,2],[3,54.08,1.69,1],[4,52.11,3.83,1],[7,47.66,2.42,2],[6,45.21,1.47,1],[8,44.76,2.21,2],[11,43.73,3.09,2],[12,43.07,1.23,2],[9,41.67,1.64,1],[10,34.39,2.49,2],[1,20.34,4.21,2]]},{"t":"Edit score","b":[[0,61.22,1.81,0],[5,57.3,1.58,2],[2,56.06,1.99,2],[3,55.53,1.7,1],[4,53.64,2.53,1],[6,48.75,1.01,1],[11,48.27,1.63,2],[8,48.14,0.51,2],[7,47.21,1.33,2],[9,46.15,1.02,1],[12,46.0,0.69,2],[10,36.95,2.11,2],[1,18.62,3.94,2]]}]},"triplets":{"name":"YT-Chole Triplets","fig":"Fig. 7","scale":"pct","rows":["OmniRAS 2B 37M FT8","OmniRAS 2B 37M FT4","OmniRAS 1B FT4","Meta 2B FT4","Meta 1B FT4","OmniRAS 2B 37M","Meta 2B","OmniRAS 1B e19","Meta 1B","SurgeNet-XL 300M","LemonFM res224 FT4","LemonFM res224","EndoViT ~86M"],"panels":[{"t":"Joint IVT mAP","b":[[0,39.92,0.91,0],[1,37.68,0.23,1],[2,35.49,0.72,1],[3,34.89,0.46,1],[4,33.35,0.25,1],[5,31.18,1.64,2],[6,29.97,0.56,2],[7,29.61,0.51,2],[8,28.54,0.31,2],[9,26.03,0.16,2],[10,21.35,0.06,1],[11,21.26,0.02,2],[12,9.14,0.14,2]]},{"t":"Tool mAP","b":[[0,93.71,0.44,0],[3,93.41,0.23,1],[2,93.34,0.34,1],[1,93.17,0.38,1],[4,92.88,0.24,1],[6,91.17,0.24,2],[5,89.72,1.58,2],[7,89.02,1.9,2],[9,88.91,0.19,2],[8,88.91,1.62,2],[10,84.19,0.25,1],[11,83.85,0.29,2],[12,49.41,0.23,2]]},{"t":"Verb mAP","b":[[0,85.32,0.43,0],[1,84.33,0.31,1],[2,83.05,0.09,1],[3,82.82,0.26,1],[4,81.89,0.44,1],[5,78.92,0.45,2],[6,77.22,1.37,2],[8,76.23,0.56,2],[7,75.28,1.47,2],[9,73.22,0.11,2],[10,70.63,0.3,1],[11,70.52,0.3,2],[12,51.41,0.14,2]]},{"t":"Target mAP","b":[[0,61.25,0.25,0],[1,59.54,0.62,1],[2,57.0,0.18,1],[3,55.19,0.53,1],[4,54.98,0.09,1],[5,54.13,0.46,2],[7,51.81,0.23,2],[6,50.66,0.83,2],[9,49.75,0.07,2],[8,49.04,1.05,2],[10,46.88,0.18,1],[11,46.87,0.22,2],[12,31.21,0.16,2]]},{"t":"Mean of the three axes","b":[[0,80.09,0.36,0],[1,79.01,0.33,1],[2,77.79,0.2,1],[3,77.14,0.26,1],[4,76.58,0.24,1],[5,74.25,0.82,2],[6,73.02,0.6,2],[7,72.04,0.63,2],[8,71.39,0.54,2],[9,70.62,0.09,2],[10,67.24,0.16,1],[11,67.08,0.19,2],[12,44.01,0.16,2]]}]},"esad":{"name":"SARAS-ESAD","fig":"Fig. 9","scale":"unit","rows":["OmniRAS 2B 37M · +aug FT4","Meta 2B · +aug FT4","OmniRAS 2B 37M · +aug L8 FT8","OmniRAS 2B 37M FT4","Meta 2B FT4","Challenge best submission","Meta 1B FT4","OmniRAS 1B e19 FT4","OmniRAS 2B 37M","OmniRAS 1B e19 · +aug","LemonFM FT4","LemonFM frozen","Meta 1B","Meta 1B · +aug","Meta 2B · +aug","OmniRAS 1B e19","Meta 2B","SurgeNet-XL FT4","SurgeNet-XL frozen","EndoViT frozen"],"panels":[{"t":"AP<sub>mean</sub>","b":[[0,0.2319,0.0199,0],[1,0.2132,0.0118,1],[2,0.2062,0.0378,1],[3,0.2035,0.0132,1],[4,0.1935,0.0334,1],[5,0.1928,null,2],[6,0.1855,0.0081,1],[7,0.1831,0.0039,1],[8,0.1793,0.0083,2],[9,0.1586,0.0082,2],[10,0.1585,0.0039,1],[11,0.1537,0.0156,2],[12,0.1459,0.0181,2],[13,0.1409,0.0046,2],[14,0.1362,0.041,2],[15,0.1339,0.0094,2],[16,0.1278,0.0096,2],[17,0.1256,0.0032,1],[18,0.1162,0.0006,2],[19,0.0853,0.0008,2]]},{"t":"AP10","b":[[0,0.3262,0.0084,0],[3,0.3185,0.0168,1],[1,0.3046,0.0164,1],[2,0.2963,0.0599,1],[10,0.2921,0.0073,1],[4,0.2828,0.0352,1],[5,0.2763,null,2],[11,0.2739,0.022,2],[6,0.2699,0.0144,1],[7,0.2639,0.0027,1],[8,0.2496,0.0088,2],[17,0.2346,0.0091,1],[18,0.2309,0.006,2],[12,0.2188,0.0208,2],[9,0.2163,0.0072,2],[13,0.2014,0.0038,2],[15,0.2004,0.0121,2],[14,0.1824,0.0533,2],[16,0.1815,0.0141,2],[19,0.1341,0.0024,2]]},{"t":"AP50","b":[[0,0.1127,0.0303,0],[2,0.0938,0.0181,1],[1,0.0871,0.0065,1],[5,0.0816,null,2],[8,0.0801,0.0081,2],[9,0.0795,0.0205,2],[14,0.0755,0.0227,2],[4,0.0736,0.0262,1],[7,0.0726,0.0056,1],[6,0.0721,0.0066,1],[3,0.068,0.0107,1],[13,0.0635,0.0083,2],[16,0.0593,0.0084,2],[12,0.0553,0.0151,2],[15,0.0466,0.0061,2],[19,0.043,0.0021,2],[11,0.0412,0.0173,2],[10,0.0325,0.0025,1],[17,0.0199,0.0013,1],[18,0.0181,0.0034,2]]},{"t":"Presence mAP","b":[[1,0.3262,0.0184,0],[0,0.3248,0.0087,1],[3,0.3159,0.0018,1],[10,0.3118,0.0064,1],[4,0.3079,0.0367,1],[11,0.2977,0.0245,2],[2,0.2902,0.0505,1],[18,0.2895,0.0046,2],[6,0.2857,0.006,1],[7,0.2795,0.0042,1],[17,0.271,0.0207,1],[8,0.2507,0.0042,2],[12,0.2358,0.0146,2],[9,0.2326,0.0057,2],[13,0.2168,0.0079,2],[15,0.2139,0.0074,2],[16,0.2035,0.0085,2],[14,0.1958,0.0511,2],[19,0.1622,0.0058,2]]},{"t":"Mean IoU","b":[[0,0.4765,0.0128,0],[14,0.4695,0.0021,2],[9,0.4684,0.0214,2],[8,0.4664,0.0128,2],[1,0.4627,0.0048,1],[16,0.4627,0.0056,2],[7,0.4614,0.0039,1],[2,0.4563,0.013,1],[6,0.455,0.0054,1],[4,0.4427,0.0163,1],[3,0.4426,0.0096,1],[13,0.4401,0.0056,2],[15,0.4371,0.0113,2],[12,0.4346,0.0138,2],[19,0.3945,0.0082,2],[10,0.3488,0.0045,1],[11,0.3419,0.0352,2],[17,0.3318,0.0068,1],[18,0.302,0.018,2]]},{"t":"Box mAP@50","b":[[0,0.5101,0.0343,0],[14,0.5045,0.0031,2],[9,0.4819,0.0622,2],[8,0.481,0.0284,2],[1,0.4758,0.0114,1],[16,0.4728,0.0206,2],[7,0.462,0.0119,1],[6,0.4596,0.0127,1],[2,0.4566,0.0319,1],[13,0.4482,0.0112,2],[4,0.4251,0.0414,1],[3,0.4209,0.0254,1],[12,0.4146,0.0292,2],[15,0.3883,0.0347,2],[19,0.3542,0.0061,2],[11,0.2276,0.0812,2],[10,0.2242,0.0052,1],[17,0.2082,0.0147,1],[18,0.1755,0.0286,2]]}]}};
-
+/* Interactive benchmark rankings */
 (function () {
   var NS = 'http://www.w3.org/2000/svg';
-  var ROLE = ['best', 'ft', 'rest'];
-  var ROLE_TEXT = {
-    best: 'Best in panel',
-    ft: 'Fine-tuned',
-    rest: 'Frozen probe or baseline'
-  };
 
   function el(name, attrs, text) {
     var n = document.createElementNS(NS, name);
@@ -2164,10 +2011,6 @@ var HIST = {"sar":{"name":"SAR-RARP50","fig":"Fig. 6","scale":"pct","rows":["Omn
     return n;
   }
 
-  // Titles carry <sub> markup for AP_mean; SVG text has no innerHTML, so the
-  // one tag in play is unwrapped for the plot and kept for the buttons.
-  function plain(s) { return s.replace(/<[^>]+>/g, ''); }
-
   // A round axis top just above the tallest whisker. Percentages step in
   // fives, raw AP in units of .05, so both land on readable ticks.
   function axisTop(max, unit) {
@@ -2175,10 +2018,7 @@ var HIST = {"sar":{"name":"SAR-RARP50","fig":"Fig. 6","scale":"pct","rows":["Omn
     return Math.min(unit ? 1 : 100, Math.ceil((max * 1.06) / step) * step);
   }
 
-  function fmt(v, unit) { return unit ? v.toFixed(4).replace(/0+$/, '').replace(/\.$/, '.0') : v.toFixed(2); }
-  // The figures print the spread bare-decimal in the raw-AP panels (".0199")
-  // and two-place in the percentage panels, so the page follows suit.
-  function sdText(sd, unit) { return unit ? sd.toFixed(4).replace(/^0/, '') : sd.toFixed(2); }
+  function fmt(v, unit) { return v.toFixed(unit ? 4 : 2); }
 
   function build(fig) {
     var key = fig.getAttribute('data-fig');
@@ -2190,40 +2030,38 @@ var HIST = {"sar":{"name":"SAR-RARP50","fig":"Fig. 6","scale":"pct","rows":["Omn
     var tip = fig.querySelector('.htip');
     var plot = fig.querySelector('.hplot');
     var metrics = fig.querySelector('.metrics');
-    var filters = fig.querySelectorAll('.filters button');
+    var filters = fig.querySelector('.filters');
+    var only = fig.querySelector('.only');
+    var active = 0, regime = 'FT4';
+    var settings = {FT4: 'FT4', Frozen: 'Frozen', Linear: 'Linear probe', FT8: 'FT8'};
 
-    var active = 0;
-    var only = { omniras: false, ft: false };
-
-    D.panels.forEach(function (p, i) {
+    function button(group, label, select) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.innerHTML = p.t;
-      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
-      b.addEventListener('click', function () {
-        active = i;
-        metrics.querySelectorAll('button').forEach(function (o, j) {
-          o.setAttribute('aria-pressed', j === i ? 'true' : 'false');
-        });
-        draw();
-      });
-      metrics.appendChild(b);
-    });
-
-    filters.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var k = b.getAttribute('data-only');
-        only[k] = !only[k];
-        b.setAttribute('aria-pressed', only[k] ? 'true' : 'false');
-        draw();
-      });
-    });
-
-    function keep(bar) {
-      if (only.omniras && D.rows[bar[0]].indexOf('OmniRAS') !== 0) return false;
-      if (only.ft && !/\bFT(?:4|8)?\b/.test(D.rows[bar[0]])) return false;
-      return true;
+      b.textContent = label;
+      b.addEventListener('click', select);
+      group.appendChild(b);
+      return b;
     }
+
+    D.panels.forEach(function (p, i) {
+      button(metrics, p.t, function () {
+        active = i;
+        if (!p[regime]) regime = regime === 'FT8' ? 'FT4' : 'Frozen';
+        draw();
+      });
+    });
+    Object.keys(settings).forEach(function (key) {
+      var b = button(filters, settings[key], function () {
+        regime = key;
+        draw();
+      });
+      b.dataset.regime = key;
+    });
+    only.addEventListener('click', function () {
+      only.setAttribute('aria-pressed', only.getAttribute('aria-pressed') !== 'true');
+      draw();
+    });
 
     function hideTip() {
       tip.hidden = true;
@@ -2232,34 +2070,39 @@ var HIST = {"sar":{"name":"SAR-RARP50","fig":"Fig. 6","scale":"pct","rows":["Omn
 
     function draw() {
       var P = D.panels[active];
-      var bars = P.b.filter(keep);
-      // Filtering to nothing would draw an empty frame with no explanation;
-      // fall back to the full panel and drop the filters instead.
-      if (!bars.length) {
-        bars = P.b;
-        only.omniras = only.ft = false;
-        filters.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      hideTip();
+      Array.from(metrics.children).forEach(function (b, i) {
+        b.setAttribute('aria-pressed', i === active);
+      });
+      Array.from(filters.children).forEach(function (b) {
+        b.hidden = !P[b.dataset.regime];
+        b.setAttribute('aria-pressed', b.dataset.regime === regime);
+      });
+      var narrowed = only.getAttribute('aria-pressed') === 'true';
+      var bars = P[regime].filter(function (b) {
+        return !narrowed || MODELS[b[0]].startsWith('OmniRAS');
+      });
+      var heading = P.t + ' · ' + settings[regime];
+      var fineTuned = regime === 'FT4' || regime === 'FT8';
+      function role(b) {
+        if (b[1] === bars[0][1]) return 'best';
+        return fineTuned ? 'ft' : 'rest';
       }
+      svg.setAttribute('aria-label', D.name + ', ' + heading + '. Mean and standard deviation. ' +
+        bars.map(function (b) { return MODELS[b[0]] + ' ' + fmt(b[1], unit) + ' ± ' + fmt(b[2], unit); }).join(', '));
 
       var ROW = 21, GAP = 5;
-      // The left gutter is measured, not guessed: names range from "Meta 2B" to
-      // "OmniRAS 2B 37M · +aug L8 FT8", and a fixed gutter either clips the long
-      // ones or wastes half the plot on the short ones. Same for the right
-      // margin, which has to hold the longest value+sd pair.
       var M = { t: 26, r: 60, b: 26, l: 152 };
-      // On a phone the gutter plus the value column would leave a sliver of
-      // axis, and the figure would open on fifteen bars of identical visible
-      // length. Below that width the name moves above its own bar instead, so
-      // the whole chart fits the screen and no one has to scroll to find out
-      // which bar is longer.
+      // Place names above the bars on phones.
       var narrow = plot.clientWidth > 0 && plot.clientWidth < 520;
-      if (narrow) { M = { t: 26, r: 8, b: 26, l: 8 }; ROW = 15; GAP = 21; }
+      if (narrow) { M = { t: 33, r: 16, b: 26, l: 16 }; ROW = 15; GAP = 21; }
       var PH = bars.length * ROW + (bars.length - 1) * GAP;
       if (narrow) M.t += 6;   // room for the first row's label above its bar
-      var W = narrow ? 380 : 900, PW = W - M.l - M.r, H = M.t + PH + M.b;
+      var W = narrow ? 350 : 900, PW = W - M.l - M.r, H = M.t + PH + M.b;
 
-      var top = axisTop(Math.max.apply(null, bars.map(function (b) {
-        return b[1] + (b[2] || 0);
+      var all = Object.keys(settings).flatMap(function (key) { return P[key] || []; });
+      var top = axisTop(Math.max.apply(null, all.map(function (b) {
+        return b[1] + b[2];
       })), unit);
       var x = function (v) { return M.l + (v / top) * PW; };
 
@@ -2275,12 +2118,12 @@ var HIST = {"sar":{"name":"SAR-RARP50","fig":"Fig. 6","scale":"pct","rows":["Omn
         // Measured inside a matching role wrapper: the best row is set in 600,
         // so measuring it at the default weight under-reads its width and the
         // gutter comes out one row too narrow.
-        var wrap = el('g', { 'class': 'hb ' + ROLE[b[3]] });
+        var wrap = el('g', { 'class': 'hb ' + role(b) });
         probe.appendChild(wrap);
-        var n = el('text', { 'class': 'hname' }, D.rows[b[0]]);
+        var n = el('text', { 'class': 'hname' }, MODELS[b[0]]);
         wrap.appendChild(n);
         nameW = Math.max(nameW, n.getComputedTextLength());
-        var t = el('text', { 'class': 'hval' }, fmt(b[1], unit) + (b[2] ? '  ±' + sdText(b[2], unit) : ''));
+        var t = el('text', { 'class': 'hval' }, fmt(b[1], unit) + ' ±' + fmt(b[2], unit));
         wrap.appendChild(t);
         valW = Math.max(valW, t.getComputedTextLength());
       });
@@ -2294,7 +2137,7 @@ var HIST = {"sar":{"name":"SAR-RARP50","fig":"Fig. 6","scale":"pct","rows":["Omn
       PW = W - M.l - M.r;
 
       svg.appendChild(el('text', { 'class': 'htick', x: M.l, y: 12,
-        'font-weight': '600', fill: 'var(--ink)' }, plain(P.t)));
+        'font-weight': '600', fill: 'var(--ink)' }, heading));
 
       var ticks = 5, i;
       for (i = 0; i <= ticks; i++) {
@@ -2307,13 +2150,13 @@ var HIST = {"sar":{"name":"SAR-RARP50","fig":"Fig. 6","scale":"pct","rows":["Omn
       svg.appendChild(el('line', { 'class': 'haxis', x1: M.l, x2: M.l, y1: M.t, y2: M.t + PH }));
 
       bars.forEach(function (b, bi) {
-        var name = D.rows[b[0]], v = b[1], sd = b[2], role = ROLE[b[3]];
+        var name = MODELS[b[0]], v = b[1], sd = b[2], barRole = role(b);
         var y = M.t + bi * (ROW + GAP), w = Math.max(x(v) - M.l, 1);
 
-        var g = el('g', { 'class': 'hb ' + role });
+        var g = el('g', { 'class': 'hb ' + barRole });
         g.appendChild(el('rect', { 'class': 'bar', x: M.l, y: y, width: w, height: ROW, rx: 2 }));
 
-        if (sd) {
+        if (sd != null) {
           var lo = x(Math.max(v - sd, 0)), hi = x(Math.min(v + sd, top));
           var mid = y + ROW / 2;
           var wk = el('g', { 'class': 'whisk' });
@@ -2323,7 +2166,7 @@ var HIST = {"sar":{"name":"SAR-RARP50","fig":"Fig. 6","scale":"pct","rows":["Omn
           g.appendChild(wk);
         }
 
-        var vtxt = fmt(v, unit) + (sd ? '  ±' + sdText(sd, unit) : '');
+        var vtxt = fmt(v, unit) + ' ±' + fmt(sd, unit);
         if (narrow) {
           // Name and number share the line above the bar, one at each end.
           g.appendChild(el('text', { 'class': 'hname', x: M.l, y: y - 4 }, name));
@@ -2334,13 +2177,13 @@ var HIST = {"sar":{"name":"SAR-RARP50","fig":"Fig. 6","scale":"pct","rows":["Omn
                                      'text-anchor': 'end' }, name));
           // The value sits clear of the upper whisker rather than of the bar
           // end, so a wide seed spread never has a number drawn across it.
-          var vx = (sd ? x(Math.min(v + sd, top)) : M.l + w) + 8;
+          var vx = (sd != null ? x(Math.min(v + sd, top)) : M.l + w) + 8;
           var vt = el('text', { 'class': 'hval', x: vx, y: y + ROW / 2 + 3.4 }, fmt(v, unit));
           g.appendChild(vt);
-          if (sd) {
+          if (sd != null) {
             // Measured rather than estimated from the digit count: the value is
             // tabular but the two texts are set at different sizes.
-            var st = el('text', { 'class': 'hsd', y: y + ROW / 2 + 3.4 }, '±' + sdText(sd, unit));
+            var st = el('text', { 'class': 'hsd', y: y + ROW / 2 + 3.4 }, '±' + fmt(sd, unit));
             g.appendChild(st);
             st.setAttribute('x', vx + (vt.getComputedTextLength() || fmt(v, unit).length * 6.1) + 4);
           }
@@ -2360,9 +2203,8 @@ var HIST = {"sar":{"name":"SAR-RARP50","fig":"Fig. 6","scale":"pct","rows":["Omn
           g.classList.add('is-hot');
           tip.innerHTML = '<div class="hd"></div><div class="n"></div><div class="rl"></div>';
           tip.querySelector('.hd').textContent = name;
-          tip.querySelector('.n').textContent = plain(P.t) + '  ' + fmt(v, unit) +
-            (sd ? '  ± ' + (unit ? sd.toFixed(4) : sd.toFixed(2)) + ' s.d.' : '  (no seed spread reported)');
-          tip.querySelector('.rl').textContent = ROLE_TEXT[role];
+          tip.querySelector('.n').textContent = heading + '  ' + vtxt;
+          tip.querySelector('.rl').textContent = barRole === 'best' ? 'Highest mean' : D.name;
           tip.hidden = false;
         });
         g.addEventListener('mousemove', function (ev) {

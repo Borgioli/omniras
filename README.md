@@ -15,7 +15,7 @@ Affiliated Hospital of Qingdao University</sub>
 [![Hugging Face checkpoints](docs/static/badges/checkpoints.svg)][hf-models]
 [![Hugging Face datasets](docs/static/badges/datasets.svg)][hf-datasets]
 
-[![OmniRAS model card: pretraining corpus, encoder family, and downstream benchmarks](docs/static/images/omniras_overview.png)](docs/static/figures/updated-20260918/omniras_overview.pdf)
+[![OmniRAS model card: pretraining corpus, encoder family, and downstream benchmarks](docs/static/images/omniras_overview.png)](docs/static/figures/2026-12-18/figure1_modelcard_new.pdf)
 
 ---
 
@@ -32,39 +32,32 @@ Three contributions:
    on robotic cholecystectomy — with splits, probe protocols, and an inter-rater study validating
    the shared phase ontology.
 2. **A documented pretraining campaign** at up to 256 compute nodes with global batch 6,144 over
-   19 sources totaling ~2,650 hours of surgical video (51% robotic), with compute and data-composition
+   ~2,650 hours of surgical video (51% robotic), with compute and data-composition
    analysis.
 3. **A uniform evaluation across six tasks** — triplet, phase, and step recognition, action
    segmentation, and detection — against raw V-JEPA-2.1 and specialized surgical models, under
-   frozen-encoder and partial fine-tuning regimes. Three seeds, 254 downstream runs, 109 with
-   partial backbone fine-tuning.
+   frozen-encoder and partial fine-tuning regimes. The main comparison covers 13 encoders,
+   six tasks and three seeds for a total of 468 runs.
 
-[Model card (PDF)](docs/static/figures/updated-20260918/omniras_overview.pdf) ·
+[Model card (PDF)](docs/static/figures/2026-12-18/figure1_modelcard_new.pdf) ·
 [Project video](https://go.uic.edu/omniras#video)
 
 ## Results
 
-Representative configuration per benchmark, versus the strongest published or baseline system
-on the same task.
+We fine-tuned the last four blocks (FT4) of OmniRAS 2B and the original Meta V-JEPA-2.1
+2B on each task. Scores show mean ± std across three seeds on a 0–100 scale.
+Δ is the difference in percentage points.
 
-| Benchmark | Metric | Regime | OmniRAS | Best other | Δ |
-|---|---|---|---:|---:|---:|
-| SAR-RARP50 | F₁@10 | full FT | **91.56 ± 0.25** | 75.0 (LemonFM) | +16.6 |
-| GraSP Phases | mAP | full FT | **85.34 ± 0.33** | 76.7 (TAPIS) | +8.6 |
-| GraSP Steps | mAP | FT4 | **57.85 ± 1.29** | 52.0 (TAPIS) | +5.8 |
-| SARAS-ESAD | AP<sub>mean</sub> | FT4 + aug | **0.2319 ± 0.0199** | 0.1928 (challenge best) | +3.9 |
-| OmniRAS-PR | frame-F₁ | FT4 | **47.92 ± 0.53** | 36.6 (SurgeNet-XL) | +11.3 |
-| YT-Chole Triplets | IVT mAP | FT8 | **39.92 ± 0.91** | 26.0 (SurgeNet-XL) | +13.9 |
+| Benchmark | Metric | OmniRAS 2B | Meta 2B | Δ |
+|---|---|---:|---:|---:|
+| SAR-RARP50 | Segmental F₁@10 | **88.76 ± 0.44** | 86.82 ± 0.23 | +1.94 |
+| GraSP Phases | Phase mAP | **81.17 ± 0.79** | 75.66 ± 1.83 | +5.51 |
+| GraSP Steps | Step mAP | **56.16 ± 1.37** | 52.21 ± 0.71 | +3.95 |
+| SARAS-ESAD | Mean AP | **20.35 ± 1.32** | 19.35 ± 3.34 | +1.00 |
+| OmniRAS-PR | Phase macro-F₁ | **59.92 ± 2.93** | 55.46 ± 2.41 | +4.46 |
+| YT-Chole Triplets | Bound IVT mAP | **28.70 ± 0.89** | 27.49 ± 0.37 | +1.21 |
 
-Gains are most consistent once part of the backbone is allowed to adapt; frozen-probe differences
-are smaller. The two GraSP optima occur under *different* adaptation regimes — full fine-tuning for
-phases, last-four-block for steps — so the strongest transfer does not come from one downstream
-recipe applied everywhere.
-
-**A label-free check.** Replicating the V-JEPA-2.1 masking objective as an evaluation — no task head
-anywhere in the loop — the surgical checkpoint beats its initialization in **60 of 60** paired
-source-unit comparisons across five corpora. The frozen-probe ties are a property of the readout,
-not of the representation.
+[Explore all 13 encoders and the additional linear and FT8 probes](https://borgioli.github.io/omniras/#results).
 
 **Specialization has a cost.** With Kinetics-400 rehearsal, OmniRAS reaches 53.82 top-1 / 44.70
 macro-F₁ on Something-Something-v2 against 60.27 / 52.58 for the raw Meta 2B initialization.
@@ -75,26 +68,23 @@ macro-F₁ on Something-Something-v2 against 60.27 / 52.58 for the raw Meta 2B i
 
 | | |
 |---|---|
-| Procedures | 51 (41 private + 10 public SurgeNet) |
+| Recordings | 51 recordings grouped into 41 private procedures and 9 public reels |
 | Annotated video | ~11.1 h |
 | Classes | 11 procedural phases |
-| Private split | 156,217 train / 41,108 val clips |
-| Public split | 2,704 train / 679 val clips |
-| Primary metric | macro-F₁ |
-
-The public portion holds out two complete procedures for evaluation, preventing clip-level leakage.
+| Train / validation / test | 11,308 / 2,831 / 2,845 windows |
+| Primary metric | Phase macro-F₁ |
 
 ### YT-Chole Triplets — multi-label ⟨tool, verb, target⟩
 
 | | |
 |---|---|
-| Procedures | 10 SurgeNet batches (~3 procedures each) |
-| Annotated video | ~6.4 h |
+| Reels | 9 public reels from 10 source batches |
+| Video | 6.41 h source, 5.92 h exported |
 | Classes | 5 tools · 6 verbs · 12 targets |
-| Splits | 3,537 train / 1,696 val clips |
-| Primary metric | IVT mAP |
+| Train / validation / test | 2,992 / 1,110 / 1,131 clips |
+| Primary metric | Bound IVT mAP |
 
-Each axis carries an independent sigmoid head, since several labels can be active in one clip.
+Each triplet links a tool to its verb and target, including when several actions occur together.
 
 ### Ontology validation
 
@@ -109,18 +99,11 @@ For triplets at ±1 s tolerance, Krippendorff's α reaches 0.917 (instrument), 0
 
 ## Pretraining
 
-Continued pretraining resumes the released V-JEPA-2.1 objective on the surgical catalog at 384²
-resolution and 16 frames, with a fixed 50 iterations per epoch.
+The 36.86 million-sample run produced the OmniRAS 2B checkpoint used across all six tasks.
+At the final checkpoint, frozen validation probes reached **74.88 ± 0.88** GraSP phase mAP
+and **31.82 ± 0.34** YT-Chole bound IVT mAP across three seeds.
 
-| Production run | Epochs | Node-hours | YT-Chole IVT mAP | GraSP phase macro-F₁ |
-|---|---:|---:|---:|---:|
-| 9.22 M samples | 30 | 438 | 33.3 | 73.5 |
-| 18.43 M samples | 60 | 872 | 32.4 | 75.0 |
-| 36.86 M samples | 200 | 1,728 | **35.7** | **84.0** |
-
-The longest run transfers best, but its catalog also changed — the gain is not attributable to
-compute alone. The one matched-budget comparison (9.22 M → 18.43 M under the same catalog and
-recipe) was approximately probe-neutral. This is reported as practical guidance, not a scaling law.
+[View all six validation checkpoints and the original development curves](https://borgioli.github.io/omniras/#pretraining).
 
 **Three lessons carried out of the campaign:**
 
